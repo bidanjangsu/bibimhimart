@@ -51,6 +51,9 @@ a{color:inherit;text-decoration:none}
 .tile .ico svg{width:30px;height:30px}
 .tile.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 .tile.hot .ico{background:#fff;color:var(--accent)}
+/* 채널 대표색 아이콘 칸 (모양은 일반 아이콘, 색만 채널 색) */
+.tile .ico.c-naver{background:#03c75a;color:#fff}
+.tile .ico.c-insta{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);color:#fff}
 .tile .t small{display:block;font-size:15px;font-weight:700;color:var(--ink-3);line-height:1.2}
 .tile.hot .t small{color:rgba(255,255,255,.85)}
 .tile .t strong{display:block;font-size:22px;font-weight:850;letter-spacing:-.04em;line-height:1.2}
@@ -58,7 +61,10 @@ a{color:inherit;text-decoration:none}
 .tile.hot .sub{color:rgba(255,255,255,.85)}
 .tile .arr{position:absolute;top:18px;right:16px;width:22px;height:22px;transition:transform .2s ease}
 .tile:hover .arr{transform:translateX(3px)}
-@media (min-width:720px){.page{max-width:760px}.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile:last-child:nth-child(odd){grid-column:1 / -1;min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap}
+.tile:last-child:nth-child(odd) .sub{margin-top:0;flex-basis:100%;padding-left:68px;margin-top:-10px}
+.tile .t strong{overflow-wrap:anywhere}
+@media (min-width:720px){.page{max-width:900px}.tiles{grid-template-columns:repeat(5,1fr)}.tile:last-child:nth-child(odd){grid-column:auto;min-height:168px;flex-direction:column;align-items:stretch;flex-wrap:nowrap}.tile:last-child:nth-child(odd) .sub{margin-top:auto;padding-left:0;flex-basis:auto}}
 
 /* 매장 정보 */
 .store{margin-top:36px;background:var(--night);color:#fff;padding:24px}
@@ -73,7 +79,7 @@ a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){
   .feature,.tile{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
-  .tile:nth-child(2){animation-delay:.05s}.tile:nth-child(3){animation-delay:.1s}.tile:nth-child(4){animation-delay:.15s}
+  .tile:nth-child(2){animation-delay:.05s}.tile:nth-child(3){animation-delay:.1s}.tile:nth-child(4){animation-delay:.15s}.tile:nth-child(5){animation-delay:.2s}
   @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 }
 </style>
@@ -82,7 +88,7 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <main class="page" id="app">
   <!-- 스크립트가 꺼진 환경용 최소 내용 -->
   <header class="head"><div class="mark">H</div><div><small>롯데하이마트</small><h1>하이마트 전주롯데마트점</h1></div></header>
-  <p><a href="/s26free/">갤럭시 S26 0원 행사</a> · <a href="https://blog.naver.com/bibimhimart">네이버 블로그</a> · <a href="https://talk.naver.com/profile/w99tjf5">네이버 톡톡</a> · <a href="https://m.place.naver.com/place/1500064810/home">네이버 플레이스</a></p>
+  <p><a href="/s26free/">갤럭시 S26 0원 행사</a> · <a href="https://blog.naver.com/bibimhimart">네이버 블로그</a> · <a href="https://talk.naver.com/profile/w99tjf5">네이버 톡톡</a> · <a href="https://www.instagram.com/himart_bibimbab/">인스타그램</a> · <a href="https://m.place.naver.com/place/1500064810/home">네이버 플레이스</a></p>
 </main>
 
 <script>
@@ -91,8 +97,9 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
    - featured: 맨 위 빨간 큰 카드 (대표 행사 1개)
    - LINKS: 아이콘 바로가기 목록 (위에서부터 순서대로)
      아이콘 칸으로 나옵니다 (휴대폰 2칸 · PC 4칸). top=작은 윗줄, title=큰 이름, sub=설명.
-     icon 종류: phone · blog · chat · place · calendar · tag · bell · gift · tv · map · call · link
-     hot: true 면 아이콘 칸이 빨간색 (강조는 1개만)
+     icon 종류: phone · blog · chat · place · camera · calendar · tag · bell · gift · tv · map · call · link
+     hot: true 면 칸 전체가 빨간색 (강조는 1개만)
+     color: "naver"(네이버 초록) · "insta"(인스타그램 색) 이면 아이콘 칸이 그 색으로 나옵니다.
      url 이 비어 있는("") 항목은 화면에 나오지 않습니다.
    ================================================================ */
 var STORE = {
@@ -115,9 +122,10 @@ var FEATURED = {
 
 var LINKS = [
   { icon:"phone", hot:true,  top:"갤럭시 S26", title:"0원 행사",  sub:"선착순 상담 신청", url:"/s26free/" },
-  { icon:"blog",  hot:false, top:"네이버",     title:"블로그",    sub:"예약 · 소식",      url:"https://blog.naver.com/bibimhimart" },
-  { icon:"chat",  hot:false, top:"네이버",     title:"톡톡",      sub:"1:1 상담",         url:"https://talk.naver.com/profile/w99tjf5" },
-  { icon:"place", hot:false, top:"네이버",     title:"플레이스",  sub:"매장 정보 · 리뷰", url:"https://m.place.naver.com/place/1500064810/home" }
+  { icon:"blog",  hot:false, color:"naver", top:"네이버",     title:"블로그",    sub:"예약 · 소식",      url:"https://blog.naver.com/bibimhimart" },
+  { icon:"chat",  hot:false, color:"naver", top:"네이버",     title:"톡톡",      sub:"1:1 상담",         url:"https://talk.naver.com/profile/w99tjf5" },
+  { icon:"camera", hot:false, color:"insta", top:"인스타그램", title:"매장 소식", sub:"@himart_bibimbab", url:"https://www.instagram.com/himart_bibimbab/" },
+  { icon:"place", hot:false, color:"naver", top:"네이버",     title:"플레이스",  sub:"매장 정보 · 리뷰", url:"https://m.place.naver.com/place/1500064810/home" }
 ];
 
 /* ---------------- 아래는 수정하지 않아도 됩니다 ---------------- */
@@ -127,6 +135,7 @@ var ICONS = {
   tag:'<path d="M3.5 12.5V4h8.5l8.5 8.5-8 8z"/><circle cx="8" cy="8.5" r="1.4"/>',
   bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/>',
   chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
+  camera:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
   blog:'<path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 16.5h5"/>',
   place:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0C18.5 14.8 12 21 12 21z"/><path d="M9.5 10l1.7 1.7 3.3-3.4"/>',
   gift:'<rect x="3.5" y="9" width="17" height="11.5"/><path d="M2.5 9h19M12 9v11.5M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/>',
@@ -154,7 +163,7 @@ function ext(u){return /^https?:\/\//.test(u)?' target="_blank" rel="noopener"':
   h+='<nav class="tiles" aria-label="바로가기">';
   LINKS.filter(function(l){return l.url;}).forEach(function(l){
     h+='<a class="tile'+(l.hot?' hot':'')+'" href="'+esc(l.url)+'"'+ext(l.url)+'>'
-      +'<span class="ico">'+svg(l.icon)+'</span>'
+      +'<span class="ico'+(l.color?' c-'+l.color:'')+'">'+svg(l.icon)+'</span>'
       +'<span class="t"><small>'+esc(l.top||'')+'</small><strong>'+esc(l.title)+'</strong></span>'
       +(l.sub?'<span class="sub">'+esc(l.sub)+'</span>':'')
       +ARROW+'</a>';
