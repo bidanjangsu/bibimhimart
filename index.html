@@ -1,27 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
+<!--
+  하이마트 전주롯데마트점 · 링크 모음(허브) 페이지  →  사이트 맨 바깥 index.html 자리
+  디자인: s26free 와 같은 컨셉 (밝은 지면 + 하이마트 레드 하나, 큰 글자, 직각 + 풀라운드 버튼)
+  링크 추가·수정·순서 변경은 아래 <script> 의 LINKS 목록만 고치면 됩니다.
+-->
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>하이마트 전주롯데마트점 공식 블로그</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; padding: 40px 20px; max-width: 800px; margin: 0 auto; color: #333; }
-    header { border-bottom: 2px solid #03C75A; padding-bottom: 20px; margin-bottom: 30px; }
-    h1 { margin: 0 0 10px 0; color: #111; }
-    .card { background: #f8f9fa; border-radius: 8px; padding: 20px; margin-top: 20px; border-left: 4px solid #03C75A; }
-    a.btn { display: inline-block; background: #03C75A; color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 10px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하이마트 전주롯데마트점</title>
+<meta name="description" content="하이마트 전주롯데마트점 행사·예약·상담 바로가기">
+<meta property="og:type" content="website">
+<meta property="og:title" content="하이마트 전주롯데마트점">
+<meta property="og:description" content="행사·예약·상담 바로가기">
+<meta property="og:url" content="https://bibimhimart.ai.kr/">
+<meta name="theme-color" content="#f3f2ef">
+<link rel="preload" href="/assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Pretendard";src:url("/assets/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-display:swap}
+:root{--accent:#e4002b;--accent-press:#c20025;--ink:#111;--ink-2:#4a4a4a;--ink-3:#6b6b6b;--paper:#fff;--paper-2:#f3f2ef;--night:#141414;--line:rgba(17,17,17,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--paper-2);color:var(--ink);font-size:17px;line-height:1.55;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.page{max-width:560px;margin:0 auto;padding:40px 20px calc(40px + env(safe-area-inset-bottom))}
+
+/* 머리 */
+.head{display:flex;align-items:center;gap:14px}
+.mark{display:grid;place-items:center;width:52px;height:52px;background:var(--accent);color:#fff;font-weight:900;font-size:26px;flex:none}
+.head small{display:block;font-size:16px;font-weight:600;color:var(--ink-3)}
+.head h1{font-size:clamp(26px,7vw,32px);font-weight:850;letter-spacing:-.04em;line-height:1.15}
+.intro{margin-top:16px;font-size:17px;color:var(--ink-2)}
+
+/* 대표 행사 (큰 카드) */
+.feature{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px;margin-top:28px;background:var(--accent);color:#fff;padding:24px 20px 0 24px;min-height:200px;overflow:hidden;transition:transform .15s ease}
+.feature:active{transform:scale(.99)}
+.feature .tag{display:inline-block;font-size:15px;font-weight:800;background:#fff;color:var(--accent);padding:3px 10px}
+.feature h2{margin-top:12px;font-size:clamp(26px,7vw,34px);font-weight:850;letter-spacing:-.045em;line-height:1.12}
+.feature h2 b{display:block;font-size:1.9em;font-weight:900;letter-spacing:-.07em;line-height:.95}
+.feature p{margin:10px 0 24px;font-size:16px;font-weight:600;opacity:.9}
+.feature img{width:clamp(120px,34vw,170px);height:auto;align-self:end;margin-bottom:-14%}
+.feature .go{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center}
+
+/* 링크 목록 */
+.list{margin-top:28px;border-top:2px solid var(--ink)}
+.group{margin-top:28px;font-size:15px;font-weight:800;letter-spacing:.06em;color:var(--accent)}
+.group + .list{margin-top:10px}
+.item{display:grid;grid-template-columns:52px 1fr 28px;align-items:center;gap:14px;min-height:80px;padding:12px 0;border-bottom:1px solid var(--line);transition:background-color .15s ease}
+.item:hover{background:rgba(17,17,17,.03)}
+.ico{display:grid;place-items:center;width:52px;height:52px;background:var(--paper);border:1.5px solid var(--line)}
+.ico svg{width:26px;height:26px}
+.item.hot .ico{background:var(--accent);border-color:var(--accent);color:#fff}
+.item strong{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.item span.sub{display:block;font-size:16px;color:var(--ink-3);margin-top:2px}
+.item .arr{width:24px;height:24px;color:var(--ink);transition:transform .2s ease}
+.item:hover .arr{transform:translateX(4px)}
+
+/* 매장 정보 */
+.store{margin-top:36px;background:var(--night);color:#fff;padding:24px}
+.store h3{font-size:20px;font-weight:800}
+.store p{margin-top:6px;font-size:16px;color:rgba(255,255,255,.75)}
+.store .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.store .btns a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font-size:17px;font-weight:800;border:2px solid #fff}
+.store .btns a.primary{background:var(--accent);border-color:var(--accent)}
+.store .btns svg{width:20px;height:20px}
+.foot{margin-top:24px;text-align:center;font-size:15px;color:var(--ink-3)}
+
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .feature,.item{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+  .item:nth-child(2){animation-delay:.05s}.item:nth-child(3){animation-delay:.1s}.item:nth-child(4){animation-delay:.15s}.item:nth-child(5){animation-delay:.2s}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+}
+</style>
 </head>
 <body>
-  <header>
-    <h1>하이마트 전주롯데마트점</h1>
-    <p>가전 체감 할인 및 견적 상담 공식 사이트</p>
-  </header>
-  
-  <div class="card">
-    <h3>💡 점장 맞춤 가전 상담 & 사전알림</h3>
-    <p>웨딩·입주 가전부터 단품 구매까지 지점 단독 추가 혜택을 안내해 드립니다.</p>
-    <a href="https://talk.naver.com" class="btn">💬 네이버톡톡 견적 문의</a>
-  </div>
+<main class="page" id="app">
+  <!-- 스크립트가 꺼진 환경용 최소 내용 -->
+  <header class="head"><div class="mark">H</div><div><small>롯데하이마트</small><h1>하이마트 전주롯데마트점</h1></div></header>
+  <div class="list"><a class="item" href="/s26free/"><div class="ico"></div><div><strong>갤럭시 S26 0원 행사</strong></div><div></div></a></div>
+</main>
+
+<script>
+/* ================================================================
+   여기만 고치면 됩니다.
+   - featured: 맨 위 빨간 큰 카드 (대표 행사 1개)
+   - LINKS: 아래 목록. group 이 같은 것끼리 묶여서 나옵니다.
+     icon 종류: phone · calendar · tag · bell · chat · gift · tv · fridge · map · call · link
+     hot: true 면 아이콘 칸이 빨간색 (강조는 1~2개만)
+     url 이 비어 있는("") 항목은 화면에 나오지 않습니다.
+   ================================================================ */
+var STORE = {
+  name: "하이마트 전주롯데마트점",
+  brand: "롯데하이마트",
+  intro: "행사 안내, 예약, 상담을 한 곳에서 바로 가실 수 있어요.",
+  address: "전주시 완산구 우전로 240 롯데마트 2층 하이마트",
+  hours: "매일 10:30 ~ 21:00",
+  tel: "063-226-1400"
+};
+
+var FEATURED = {
+  url: "/s26free/",
+  tag: "선착순 1000대",
+  title: "갤럭시 S26",
+  big: "0원",
+  sub: "12월 1일부터 1000대 소진까지",
+  image: "/assets/s26-hero.webp"
+};
+
+var LINKS = [
+  { group:"행사",      icon:"phone",    hot:true,  title:"갤럭시 S26 0원 행사",   sub:"선착순 1000대 · 상담 신청",  url:"/s26free/" },
+  { group:"행사",      icon:"calendar", hot:false, title:"갤럭시 예약",            sub:"사전 예약 신청",              url:"" },  // ← 주소 넣기
+  { group:"행사",      icon:"tag",      hot:false, title:"초특가",                 sub:"이번 주 특가 상품",           url:"" },  // ← 주소 넣기
+  { group:"상담·문의", icon:"chat",     hot:false, title:"네이버 톡톡 견적 문의",  sub:"가전 견적 상담",             url:"" }   // ← 매장 톡톡 주소 넣기
+];
+
+/* ---------------- 아래는 수정하지 않아도 됩니다 ---------------- */
+var ICONS = {
+  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  tag:'<path d="M3.5 12.5V4h8.5l8.5 8.5-8 8z"/><circle cx="8" cy="8.5" r="1.4"/>',
+  bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  gift:'<rect x="3.5" y="9" width="17" height="11.5"/><path d="M2.5 9h19M12 9v11.5M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/>',
+  tv:'<rect x="2.5" y="4.5" width="19" height="13"/><path d="M8 21h8"/>',
+  fridge:'<rect x="5.5" y="2.5" width="13" height="19"/><path d="M5.5 10h13M9 6v2M9 13v3"/>',
+  map:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>',
+  call:'<path d="M5 3.5h4l1.5 4.5-2.5 1.5a11 11 0 006 6l1.5-2.5 4.5 1.5v4a2 2 0 01-2 2A16.5 16.5 0 013 5.5a2 2 0 012-2z"/>',
+  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>'
+};
+function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[k]||ICONS.link)+'</svg>';}
+var ARROW='<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function ext(u){return /^https?:\/\//.test(u)?' target="_blank" rel="noopener"':'';}
+
+(function(){
+  var h='';
+  h+='<header class="head"><div class="mark" aria-hidden="true">H</div><div><small>'+esc(STORE.brand)+'</small><h1>'+esc(STORE.name)+'</h1></div></header>';
+  h+='<p class="intro">'+esc(STORE.intro)+'</p>';
+  if(FEATURED && FEATURED.url){
+    h+='<a class="feature" href="'+esc(FEATURED.url)+'"'+ext(FEATURED.url)+'>'
+      +'<div><span class="tag">'+esc(FEATURED.tag)+'</span><h2>'+esc(FEATURED.title)+'<b>'+esc(FEATURED.big)+'</b></h2><p>'+esc(FEATURED.sub)+'</p></div>'
+      +(FEATURED.image?'<img src="'+esc(FEATURED.image)+'" alt="'+esc(FEATURED.title)+'" width="878" height="1074">':'')
+      +'<span class="go" aria-hidden="true">'+ARROW.replace('class="arr"','width="22" height="22"')+'</span></a>';
+  }
+  var groups=[];LINKS.forEach(function(l){if(l.url&&groups.indexOf(l.group)<0)groups.push(l.group);});
+  groups.forEach(function(g){
+    h+='<p class="group">'+esc(g)+'</p><nav class="list" aria-label="'+esc(g)+'">';
+    LINKS.filter(function(l){return l.group===g&&l.url;}).forEach(function(l){
+      h+='<a class="item'+(l.hot?' hot':'')+'" href="'+esc(l.url)+'"'+ext(l.url)+'><div class="ico">'+svg(l.icon)+'</div><div><strong>'+esc(l.title)+'</strong>'+(l.sub?'<span class="sub">'+esc(l.sub)+'</span>':'')+'</div>'+ARROW+'</a>';
+    });
+    h+='</nav>';
+  });
+  h+='<section class="store" aria-label="매장 정보"><h3>'+esc(STORE.name)+'</h3><p>'+esc(STORE.address)+'<br>'+esc(STORE.hours)+'</p>'
+    +'<div class="btns"><a class="primary" href="tel:'+esc(STORE.tel)+'">'+svg('call')+'전화하기</a>'
+    +'<a href="https://map.naver.com/p/search/'+encodeURIComponent(STORE.address)+'" target="_blank" rel="noopener">'+svg('map')+'길찾기</a></div></section>';
+  h+='<p class="foot">'+esc(STORE.tel)+'</p>';
+  document.getElementById('app').innerHTML=h;
+})();
+</script>
 </body>
 </html>
