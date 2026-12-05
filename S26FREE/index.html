@@ -567,5 +567,29 @@
       }
     });
   </script>
+<script>
+/* 방문자 집계 (구글 시트로 전송 · 이름·번호 등 개인정보 없음) */
+(function(){
+  var VISIT_URL="https://script.google.com/macros/s/AKfycbxazOfKuf8ir0H-tQH3qjJDp-6Amvk_Ukol9LIhEfBBHOsXUAHTShTpMP5Tg-4Mln7D/exec";
+  var PAGE="s26free";
+  try{
+    if(!VISIT_URL||!/(^|\.)bibimhimart\.ai\.kr$/.test(location.hostname)||navigator.webdriver)return;
+    var vid="";
+    try{vid=localStorage.getItem("bh_vid")||"";if(!vid){vid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("bh_vid",vid);}}catch(e){vid=Math.random().toString(36).slice(2,12);}
+    var ua=navigator.userAgent||"",ref="",src="direct",utm="";
+    try{ref=document.referrer?new URL(document.referrer).hostname:"";}catch(e){}
+    try{utm=(new URLSearchParams(location.search).get("utm_source")||"").toLowerCase();}catch(e){}
+    var t=utm+" "+ref;
+    if(/kakao/.test(utm)||/KAKAOTALK/i.test(ua)||/kakao/.test(ref))src="kakao";
+    else if(/insta|^ig$/.test(utm)||/Instagram/i.test(ua)||/instagram/.test(ref))src="instagram";
+    else if(/naver/.test(t)||/NAVER/.test(ua))src="naver";
+    else if(/google/.test(t))src="google";
+    else if(!utm&&/bibimhimart\.ai\.kr$/.test(ref))src="internal";
+    var u=VISIT_URL+"?t=v&p="+PAGE+"&v="+encodeURIComponent(vid)+"&s="+src;
+    if(window.fetch)fetch(u,{mode:"no-cors",keepalive:true}).catch(function(){});
+    else (new Image()).src=u;
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
