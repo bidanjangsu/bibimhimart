@@ -53,6 +53,7 @@ a{color:inherit;text-decoration:none}
 .tile.hot .ico{background:#fff;color:var(--accent)}
 /* 채널 대표색 아이콘 칸 (모양은 일반 아이콘, 색만 채널 색) */
 .tile .ico.c-naver{background:#03c75a;color:#fff}
+.tile .ico.c-dark{background:#111;color:#fff}
 .tile .ico.c-insta{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);color:#fff}
 .tile .t small{display:block;font-size:15px;font-weight:700;color:var(--ink-3);line-height:1.2}
 .tile.hot .t small{color:rgba(255,255,255,.85)}
@@ -64,7 +65,7 @@ a{color:inherit;text-decoration:none}
 .tile:last-child:nth-child(odd){grid-column:1 / -1;min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap}
 .tile:last-child:nth-child(odd) .sub{margin-top:0;flex-basis:100%;padding-left:68px;margin-top:-10px}
 .tile .t strong{overflow-wrap:anywhere}
-@media (min-width:720px){.page{max-width:900px}.tiles{grid-template-columns:repeat(5,1fr)}.tile:last-child:nth-child(odd){grid-column:auto;min-height:168px;flex-direction:column;align-items:stretch;flex-wrap:nowrap}.tile:last-child:nth-child(odd) .sub{margin-top:auto;padding-left:0;flex-basis:auto}}
+@media (min-width:720px){.page{max-width:900px}.tiles{grid-template-columns:repeat(3,1fr)}.tile:last-child:nth-child(odd){grid-column:auto;min-height:168px;flex-direction:column;align-items:stretch;flex-wrap:nowrap}.tile:last-child:nth-child(odd) .sub{margin-top:auto;padding-left:0;flex-basis:auto}}
 
 /* 매장 정보 */
 .store{margin-top:36px;background:var(--night);color:#fff;padding:24px}
@@ -75,19 +76,11 @@ a{color:inherit;text-decoration:none}
 .store .btns a.primary{background:var(--accent);border-color:var(--accent)}
 .store .btns svg{width:20px;height:20px}
 .foot{margin-top:24px;text-align:center;font-size:15px;color:var(--ink-3)}
-/* 이스터 에그: 맨 아래 흐릿한 게임 아이콘. 누르거나 마우스를 올리면 문구가 나타남 */
-.egg{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;min-height:44px;margin:28px auto 0;padding:0 14px;color:rgba(17,17,17,.22);border-radius:999px;transition:color .25s ease,background-color .25s ease}
-.egg svg{width:22px;height:22px;transition:transform .3s ease}
-.egg span{max-width:0;overflow:hidden;white-space:nowrap;font-size:15px;font-weight:700;opacity:0;transition:max-width .35s ease,opacity .25s ease}
-.egg:hover,.egg:focus-visible,.egg:active{color:var(--accent);background:rgba(228,0,43,.07)}
-.egg:hover svg,.egg:focus-visible svg{transform:rotate(-12deg) scale(1.1)}
-.egg:hover span,.egg:focus-visible span,.egg:active span{max-width:12em;opacity:1}
-@media (hover:none){.egg{color:rgba(17,17,17,.3)}}
 
 a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){
   .feature,.tile{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
-  .tile:nth-child(2){animation-delay:.05s}.tile:nth-child(3){animation-delay:.1s}.tile:nth-child(4){animation-delay:.15s}.tile:nth-child(5){animation-delay:.2s}
+  .tile:nth-child(2){animation-delay:.05s}.tile:nth-child(3){animation-delay:.1s}.tile:nth-child(4){animation-delay:.15s}.tile:nth-child(5){animation-delay:.2s}.tile:nth-child(6){animation-delay:.25s}
   @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 }
 </style>
@@ -104,10 +97,10 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
    여기만 고치면 됩니다.
    - featured: 맨 위 빨간 큰 카드 (대표 행사 1개)
    - LINKS: 아이콘 바로가기 목록 (위에서부터 순서대로)
-     아이콘 칸으로 나옵니다 (휴대폰 2칸 · PC 4칸). top=작은 윗줄, title=큰 이름, sub=설명.
-     icon 종류: phone · blog · chat · place · camera · calendar · tag · bell · gift · tv · map · call · link
+     아이콘 칸으로 나옵니다 (휴대폰 2칸 · PC 3칸). top=작은 윗줄, title=큰 이름, sub=설명.
+     icon 종류: phone · blog · chat · place · camera · game · calendar · tag · bell · gift · tv · map · call · link
      hot: true 면 칸 전체가 빨간색 (강조는 1개만)
-     color: "naver"(네이버 초록) · "insta"(인스타그램 색) 이면 아이콘 칸이 그 색으로 나옵니다.
+     color: "naver"(네이버 초록) · "insta"(인스타그램 색) · "dark"(검정) 이면 아이콘 칸이 그 색으로 나옵니다.
      url 이 비어 있는("") 항목은 화면에 나오지 않습니다.
    ================================================================ */
 var STORE = {
@@ -116,8 +109,7 @@ var STORE = {
   intro: "행사 안내, 예약, 상담을 한 곳에서 바로 가실 수 있어요.",
   address: "전주시 완산구 우전로 240 롯데마트 2층 하이마트",
   hours: "매일 10:30 ~ 21:00",
-  tel: "063-226-1400",
-  gameUrl: "https://sparkly-platypus-6316a3.netlify.app/"   // 맨 아래 숨은 게임 링크 (비우면 안 보임)
+  tel: "063-226-1400"
 };
 
 var FEATURED = {
@@ -134,7 +126,8 @@ var LINKS = [
   { icon:"blog",  hot:false, color:"naver", top:"네이버",     title:"블로그",    sub:"예약 · 소식",      url:"https://blog.naver.com/bibimhimart" },
   { icon:"chat",  hot:false, color:"naver", top:"네이버",     title:"톡톡",      sub:"1:1 상담",         url:"https://talk.naver.com/profile/w99tjf5" },
   { icon:"camera", hot:false, color:"insta", top:"인스타그램", title:"매장 소식", sub:"@himart_bibimbab", url:"https://www.instagram.com/himart_bibimbab/" },
-  { icon:"place", hot:false, color:"naver", top:"네이버",     title:"플레이스",  sub:"매장 정보 · 리뷰", url:"https://m.place.naver.com/place/1500064810/home" }
+  { icon:"place", hot:false, color:"naver", top:"네이버",     title:"플레이스",  sub:"매장 정보 · 리뷰", url:"https://m.place.naver.com/place/1500064810/home" },
+  { icon:"game",  hot:false, color:"dark",  top:"쉬는 시간",  title:"게임",      sub:"한 판 할까요?",    url:"https://sparkly-platypus-6316a3.netlify.app/" }
 ];
 
 /* ---------------- 아래는 수정하지 않아도 됩니다 ---------------- */
@@ -145,6 +138,7 @@ var ICONS = {
   bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/>',
   chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
   camera:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
+  game:'<path d="M7 7h10a5 5 0 015 5v1a4 4 0 01-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 012 13v-1a5 5 0 015-5z"/><path d="M7.5 10v3M6 11.5h3"/><path d="M16 11h.01M18 13h.01"/>',
   blog:'<path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 16.5h5"/>',
   place:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0C18.5 14.8 12 21 12 21z"/><path d="M9.5 10l1.7 1.7 3.3-3.4"/>',
   gift:'<rect x="3.5" y="9" width="17" height="11.5"/><path d="M2.5 9h19M12 9v11.5M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/>',
@@ -182,11 +176,6 @@ function ext(u){return /^https?:\/\//.test(u)?' target="_blank" rel="noopener"':
     +'<div class="btns"><a class="primary" href="tel:'+esc(STORE.tel)+'">'+svg('call')+'전화하기</a>'
     +'<a href="https://map.naver.com/p/search/'+encodeURIComponent(STORE.address)+'" target="_blank" rel="noopener">'+svg('map')+'길찾기</a></div></section>';
   h+='<p class="foot">'+esc(STORE.tel)+'</p>';
-  if(STORE.gameUrl){
-    h+='<a class="egg" href="'+esc(STORE.gameUrl)+'" target="_blank" rel="noopener" aria-label="숨은 게임 하러 가기">'
-      +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 015 5v1a4 4 0 01-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 012 13v-1a5 5 0 015-5z"/><path d="M7.5 10v3M6 11.5h3"/><path d="M16 11h.01M18 13h.01"/></svg>'
-      +'<span>쉬는 시간, 한 판?</span></a>';
-  }
   document.getElementById('app').innerHTML=h;
 })();
 </script>
