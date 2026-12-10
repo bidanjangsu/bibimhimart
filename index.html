@@ -33,6 +33,7 @@ a{color:inherit;text-decoration:none}
 .intro{margin-top:16px;font-size:17px;color:var(--ink-2)}
 
 /* 대표 행사 (큰 카드) */
+.shout{margin:0 0 14px;font-size:16px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
 .feature{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px;margin-top:28px;background:var(--accent);color:#fff;padding:24px 20px 0 24px;min-height:200px;overflow:hidden;transition:transform .15s ease}
 .feature:active{transform:scale(.99)}
 .feature .tag{display:inline-block;font-size:15px;font-weight:800;background:#fff;color:var(--accent);padding:3px 10px}
@@ -155,6 +156,7 @@ function ext(u){return /^https?:\/\//.test(u)?' target="_blank" rel="noopener"':
 
 (function(){
   var h='';
+  h+='<p class="shout">김경우 천재</p>';
   h+='<header class="head"><div class="mark" aria-hidden="true">H</div><div><small>'+esc(STORE.brand)+'</small><h1>'+esc(STORE.name)+'</h1></div></header>';
   h+='<p class="intro">'+esc(STORE.intro)+'</p>';
   if(FEATURED && FEATURED.url){
