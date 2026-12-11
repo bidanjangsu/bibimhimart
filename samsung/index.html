@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>삼성 Good Start | 하이마트 전주롯데마트점</title>
+  <meta name="description" content="27 GOOD START SALE · 삼성 Good Start 행사. 하이마트 전주롯데마트점에서 상담 신청하시면 행사 조건을 안내해드립니다.">
+  <meta property="og:title" content="27 GOOD START SALE · 삼성 Good Start | 하이마트 전주롯데마트점">
+  <meta property="og:description" content="상담 신청하시면 행사 조건을 먼저 연락드립니다.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffffff">
+  <style>
+    @font-face{
+      font-family:"Pretendard";
+      src:url("/assets/PretendardVariable.woff2") format("woff2-variations");
+      font-weight:45 920; font-display:swap;
+    }
+    :root{
+      --accent:#e4002b; --accent-press:#c20025;
+      --ink:#111; --ink-2:#4a4a4a; --ink-3:#6b6b6b;
+      --paper:#fff; --paper-2:#f3f2ef; --night:#141414;
+      --line:rgba(17,17,17,.12); --line-d:rgba(255,255,255,.18);
+      --pad:max(20px, calc(50vw - 520px));
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{
+      margin:0;overflow-x:clip;
+      font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+      color:var(--ink);background:var(--paper);
+      font-size:17px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;
+      -webkit-font-smoothing:antialiased;padding-bottom:84px;
+    }
+    a{text-decoration:none;color:inherit}
+    .wrap{width:100%;margin:0 auto;padding:0}
+
+    /* 섹션은 화면 끝까지 꽉 찬 색 면, 내용 폭은 1040px */
+    main.wrap > section{padding:clamp(64px,10vw,120px) var(--pad)}
+    main.wrap > section:nth-of-type(2){background:var(--accent);color:#fff}   /* 혜택 */
+    main.wrap > section:nth-of-type(3){background:var(--paper)}                /* 라인업 */
+    main.wrap > section:nth-of-type(4){background:var(--night);color:#fff}    /* 이유 */
+    main.wrap > section#apply{background:var(--paper-2)}                       /* 신청 */
+    main.wrap > section:nth-of-type(6){background:var(--paper);padding-bottom:0}/* 유의사항 */
+    main.wrap > section#store{background:var(--paper)}
+    main.wrap > section:nth-of-type(8){background:var(--paper-2)}             /* FAQ */
+
+    /* ── 상단 띠 ── */
+    .ribbon{background:var(--night);color:#fff;text-align:center;font-size:16px;font-weight:600;padding:10px 16px}
+    .ribbon b{color:#fff;font-weight:800;border-bottom:2px solid var(--accent)}
+
+    /* ── 상단 바 ── */
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+    .topbar .inner{max-width:1080px;margin:0 auto;padding:8px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+    .brand-group{display:flex;align-items:center;gap:10px}
+    .brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--accent);color:#fff;font-weight:900;font-size:17px}
+    .brand{font-size:16px;font-weight:800}
+    .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:700}
+
+    /* ── 히어로 ── */
+    .hero{background:var(--paper-2);padding:clamp(28px,6vw,80px) var(--pad) clamp(48px,8vw,100px) !important}
+    .hero-card{max-width:1040px;margin:0 auto}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:0}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--accent)}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+    .model-name{margin:10px 0 0;font-size:clamp(24px,6.4vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.15;max-width:58%}
+    .zero{margin:0;font-weight:900;color:var(--accent);letter-spacing:-.07em;line-height:.86;font-size:clamp(132px,38vw,260px);font-variant-numeric:tabular-nums}
+    .zero.word{font-size:clamp(72px,20vw,132px);line-height:.98;letter-spacing:-.05em;margin-top:8px}
+.zero small{font-size:.5em;letter-spacing:-.03em;margin-left:.04em}
+    .lead{margin:22px 0 0;font-size:18px;font-weight:500;color:var(--ink-2);line-height:1.65}
+    .lead b{color:var(--ink);font-weight:800}
+    .cond-mini{margin:12px 0 0;font-size:16px;color:var(--ink-3)}
+
+    .countdown{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;border-top:2px solid var(--ink);padding-top:16px}
+    .countdown .label{font-size:16px;font-weight:700}
+    .cd-boxes{display:flex;gap:6px}
+    .cd{display:flex;align-items:baseline;gap:3px;background:var(--ink);color:#fff;padding:8px 12px}
+    .cd b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+    .cd span{font-size:16px;color:rgba(255,255,255,.7)}
+    .cd b{white-space:nowrap}
+    .cd.hl{background:var(--accent)}
+    .countdown .cd b{font-size:18px}
+
+    .hero-actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:999px;font-size:18px;font-weight:700;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:transform .15s ease,background-color .15s ease}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+    .btn.primary:hover{background:var(--accent-press);border-color:var(--accent-press)}
+    .btn:active{transform:scale(.98)}
+
+    /* 제품 사진 (삼성전자 공식 사진) */
+    .device-wrap{position:absolute;top:40px;right:-6px;width:42%;max-width:240px}
+    .device-wrap img{display:block;width:100%;height:auto}
+    .glow{display:none}
+
+    @media (min-width:900px){
+      .hero-grid{grid-template-columns:1.15fr .85fr;column-gap:48px;align-items:center}
+      .model-name{max-width:none}
+      .device-wrap{position:static;width:100%;max-width:460px;justify-self:end}
+    }
+
+    /* ── 섹션 제목 ── */
+    .section-title{max-width:1040px;margin:0 auto clamp(28px,4vw,48px)}
+    .section-title small{display:block;font-size:16px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+    .section-title h2{margin:8px 0 0;font-size:clamp(32px,6.4vw,60px);font-weight:850;letter-spacing:-.045em;line-height:1.1}
+    .section-title p{margin:14px 0 0;font-size:18px;color:var(--ink-2)}
+    main.wrap > section:nth-of-type(2) .section-title small,
+    main.wrap > section:nth-of-type(2) .section-title p{color:#fff}
+    main.wrap > section:nth-of-type(2) .section-title p{opacity:.85}
+    main.wrap > section:nth-of-type(4) .section-title p{color:rgba(255,255,255,.7)}
+
+    .card{border-radius:0}
+
+    /* ── 혜택 (레드 면) ── */
+    .benefits{max-width:1040px;margin:0 auto;display:grid;gap:0;border-top:2px solid #fff}
+    .benefit{padding:26px 0 28px;border-bottom:1px solid rgba(255,255,255,.35)}
+    .benefit .no{font-size:16px;font-weight:800;letter-spacing:.06em;opacity:.8}
+    .benefit h3{margin:8px 0 0;font-size:clamp(26px,5vw,40px);font-weight:850;letter-spacing:-.04em;line-height:1.15}
+    .benefit h3 em{font-style:normal}
+    .benefit p{margin:10px 0 0;font-size:17px;opacity:.9}
+    .benefit.hl{background:#fff;color:var(--ink);padding:30px 24px 32px;margin:0 0 0;border-bottom:0}
+    .benefit.hl .no{color:var(--accent);opacity:1}
+    .benefit.hl h3 em{color:var(--accent);display:inline-block;font-size:1.25em;letter-spacing:-.05em}
+    .benefit.hl p{color:var(--ink-2);opacity:1}
+    @media (min-width:900px){
+      .benefits{grid-template-columns:1.3fr 1fr 1fr;border-top:0}
+      .benefit{padding:32px 28px;border-bottom:0;border-left:1px solid rgba(255,255,255,.35)}
+      .benefit.hl{border-left:0}
+    }
+
+    /* ── 라인업 (흰 면) ── */
+    .models{max-width:1040px;margin:0 auto;display:grid;gap:0;border-top:2px solid var(--ink)}
+    .model{position:relative;padding:26px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+    .model h3{margin:0;font-size:clamp(26px,4.6vw,36px);font-weight:850;letter-spacing:-.04em;line-height:1.15}
+    .model .spec{margin:0;font-size:17px;color:var(--ink-2)}
+    .model .tag{justify-self:start;font-size:16px;font-weight:800;color:#fff;background:var(--accent);padding:4px 12px}
+    .swatches{display:flex;gap:8px;margin-top:6px}
+    .swatches i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+    .model .price{margin-top:8px;font-size:20px;font-weight:800}
+    .model.main{background:var(--paper-2);padding:28px 24px;border-bottom:0}
+    .model.main .price{color:var(--accent);font-size:clamp(28px,5vw,40px);letter-spacing:-.04em}
+    @media (min-width:900px){
+      .models{grid-template-columns:1.3fr 1fr 1fr}
+      .model{padding:32px 28px;border-bottom:0;border-left:1px solid var(--line)}
+      .model.main{border-left:0}
+    }
+
+    /* ── 이유 (다크 면) ── */
+    .reasons{max-width:1040px;margin:0 auto;display:grid;gap:0;border-top:2px solid #fff}
+    .reason{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line-d)}
+    .reason .n{font-size:clamp(36px,6vw,52px);font-weight:900;color:var(--accent);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+    .reason strong{display:block;font-size:clamp(20px,3vw,24px);font-weight:800;letter-spacing:-.03em}
+    .reason p{margin:4px 0 0;font-size:17px;color:rgba(255,255,255,.72)}
+    @media (min-width:900px){
+      .reasons{grid-template-columns:1fr 1fr;column-gap:56px}
+    }
+
+    /* ── 신청 폼 (라이트 그레이 면) ── */
+    .form-card{max-width:760px;margin:0 auto;background:#fff;padding:clamp(24px,5vw,48px);border-top:6px solid var(--accent)}
+    .form-head h3{margin:0;font-size:clamp(28px,5.4vw,42px);font-weight:850;letter-spacing:-.045em;line-height:1.15}
+    .form-head p{margin:10px 0 0;font-size:17px;color:var(--ink-2)}
+    .form-grid{display:grid;gap:0 16px}
+    @media (min-width:640px){.form-grid{grid-template-columns:1fr 1fr}}
+    .field{margin-top:20px}
+    .field > label{display:block;font-size:16px;font-weight:700;margin-bottom:8px}
+    .field label i{font-style:normal;color:var(--accent)}
+    .field input[type=text],.field input[type=tel],.field select,.field textarea{
+      width:100%;min-height:56px;padding:0 16px;border:1.5px solid rgba(17,17,17,.25);border-radius:0;background:#fff;
+      font:inherit;font-size:17px;color:var(--ink);appearance:none;-webkit-appearance:none}
+    .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px;padding-right:44px}
+    .field textarea{min-height:120px;padding:14px 16px;resize:vertical}
+    .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+    .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .seg input{position:absolute;opacity:0;pointer-events:none}
+    .seg label{display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px solid rgba(17,17,17,.25);border-radius:999px;font-size:17px;font-weight:700;cursor:pointer}
+    .seg input:checked + label{background:var(--ink);border-color:var(--ink);color:#fff}
+    .seg input:focus-visible + label{outline:3px solid var(--accent);outline-offset:2px}
+    .agree{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:16px;cursor:pointer;min-height:28px}
+    .agree.all{margin-top:28px;padding-bottom:14px;border-bottom:1px solid var(--line);font-weight:800}
+    .agree input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+    .agree a{text-decoration:underline;color:var(--ink-3);display:inline-block;padding:12px 4px;margin:-12px 0}
+    .submit{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:26px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer;transition:background-color .15s ease}
+    .submit:hover{background:var(--accent-press)}
+    .submit:disabled{opacity:.6;cursor:default}
+    .error{display:none;margin-top:12px;padding:12px 14px;background:#fff1f3;color:var(--accent);font-size:16px;font-weight:600}
+    .helptext{margin:12px 0 0;text-align:center;font-size:16px;color:var(--ink-3)}
+
+    /* ── 유의사항 ── */
+    .notice{max-width:1040px;margin:0 auto;border-top:2px solid var(--ink);padding-top:22px}
+    .notice h3{margin:0;font-size:22px;font-weight:800}
+    .notice ul{margin:12px 0 0;padding-left:20px}
+    .notice li{font-size:16px;color:var(--ink-2);margin-top:6px}
+
+    /* ── 매장 ── */
+    .store{max-width:1040px;margin:0 auto;border-top:2px solid var(--ink);padding-top:26px}
+    .store h3{margin:0 0 14px;font-size:clamp(30px,6vw,52px);font-weight:850;letter-spacing:-.045em;line-height:1.1}
+    .store .row{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+    .store .row b{font-weight:700;color:var(--ink-3)}
+    .store-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+    .store-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);font-size:17px;font-weight:700}
+    .store-actions a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+    /* ── FAQ ── */
+    .faq{max-width:1040px;margin:0 auto;border-top:2px solid var(--ink)}
+    .faq details{border-bottom:1px solid var(--line)}
+    .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;font-size:clamp(18px,2.6vw,21px);font-weight:800}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{content:"+";font-size:28px;font-weight:400;color:var(--accent);flex:none}
+    .faq details[open] summary::after{content:"\2212"}
+    .faq details p{margin:0 0 20px;font-size:17px;color:var(--ink-2)}
+
+    /* ── 푸터 ── */
+    footer{background:var(--night);color:rgba(255,255,255,.72);padding:40px var(--pad)}
+    .footer-box{max-width:1040px;margin:0 auto}
+    .footer-box strong{display:block;color:#fff;font-size:18px;font-weight:800}
+    .footer-box p{margin:8px 0 0;font-size:16px}
+
+    /* ── 하단 고정 바 ── */
+    .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 2fr;gap:8px;
+      padding:10px max(12px, calc(50vw - 300px)) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+    .stickybar a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;font-size:17px;font-weight:800}
+    .stickybar .call{border:2px solid var(--ink)}
+    .stickybar .reserve{background:var(--accent);color:#fff}
+
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+    /* 제품 사진 등장: 첫 진입에 한 번 (시선을 제품으로) */
+    @media (prefers-reduced-motion:no-preference){
+      .device-wrap img{animation:rise .9s cubic-bezier(.2,.7,.2,1) .1s both}
+      @keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+    }
+  
+    :root{--accent:#1428a0;--accent-press:#0f1f7a}
+    .model-name{max-width:none}
+    .brand-mark{background:#e4002b}
+    .hero-title{margin:10px 0 0;font-weight:900;color:var(--accent);letter-spacing:-.055em;line-height:.92;font-size:clamp(76px,21vw,150px)}
+    .hero-title span{display:block;color:var(--ink);font-size:.42em;letter-spacing:-.04em;line-height:1.1;margin-bottom:6px}
+    .event-chip{display:inline-block;margin-top:4px;font-size:16px;font-weight:800;color:#fff;background:var(--ink);padding:4px 12px}
+    .model .price{color:var(--ink-2);font-size:18px}
+    .model.main .price{font-size:clamp(22px,4vw,28px)}
+    .hero-grid{min-height:0}
+</style>
+</head>
+<body>
+
+  <div class="ribbon">2027년 1월부터 · <b>27 GOOD START SALE</b></div>
+
+  <div class="topbar">
+    <div class="inner">
+      <a class="brand-group" href="/"><span class="brand-mark">H</span><div class="brand">하이마트 전주롯데마트점</div></a>
+      <a class="chip" href="#apply">상담 신청</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow"><span class="dot"></span>27 GOOD START SALE</span>
+            <p class="hero-title"><span>삼성</span>Good<br>Start</p>
+            <p class="lead">2027년 새해, 삼성 갤럭시와 가전으로 새로 시작하세요.<br><b>상담 신청만 남겨주시면</b> 행사 조건을 먼저 연락드립니다.</p>
+            <p class="cond-mini">※ 상품·통신사·가입유형별 조건 상이 / 하단 유의사항 참고</p>
+
+            <div class="countdown">
+              <span class="label">행사 기간</span>
+              <div class="cd-boxes">
+                <div class="cd"><b>2027년 1월부터</b></div>
+                <div class="cd hl"><b>삼성 Good Start</b></div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn primary" href="#apply">Good Start 상담받기</a>
+              <a class="btn" href="tel:063-226-1400">바로 전화</a>
+            </div>
+          </div>
+          <div class="device-wrap"><img src="/assets/s26-hero.webp" width="878" height="1074" alt="갤럭시 S26 앞면과 뒷면 (사진: 삼성전자)" fetchpriority="high"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <small>GOOD START BENEFIT</small>
+        <h2>삼성 Good Start</h2>
+        <p>상담 신청 고객에게 아래 내용을 우선 안내해드립니다.</p>
+      </div>
+      <div class="benefits">
+        <div class="card benefit hl">
+          <div class="no">BENEFIT 01</div>
+          <h3>갤럭시 S26 시리즈<br><em>새해 조건 상담</em></h3>
+          <p>통신사·가입유형에 맞는 Good Start 행사 조건을 안내해드립니다.</p>
+        </div>
+        <div class="card benefit">
+          <div class="no">BENEFIT 02</div>
+          <h3>TV·냉장고·세탁기<br><em>가전도 함께</em></h3>
+          <p>휴대폰과 함께 바꿀 삼성 가전도 행사 조건으로 안내해드립니다.</p>
+        </div>
+        <div class="card benefit">
+          <div class="no">BENEFIT 03</div>
+          <h3>번호이동·기기변경<br><em>모두 상담 가능</em></h3>
+          <p>SKT·KT·LG U+ 조건을 한 자리에서 안내해드립니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <small>LINE-UP</small>
+        <h2>삼성 상담 품목</h2>
+        <p>품목별 행사 조건은 상담 시 안내해드립니다.</p>
+      </div>
+      <div class="models">
+        <div class="card model main">
+          <span class="tag">Good Start 행사</span>
+          <h3>갤럭시 S26 시리즈</h3>
+          <p class="spec">S26 · S26+ · S26 울트라</p>
+          <span class="price">상담 시 조건 안내</span>
+        </div>
+        <div class="card model">
+          
+          <h3>TV</h3>
+          <p class="spec">거실 · 방 · 큰 화면</p>
+          <span class="price">상담 시 조건 안내</span>
+        </div>
+        <div class="card model">
+          
+          <h3>냉장고 · 세탁기</h3>
+          <p class="spec">주방 · 세탁 가전</p>
+          <span class="price">상담 시 조건 안내</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <small>WHY HIMART</small>
+        <h2>하이마트에서 사야 하는 이유</h2>
+      </div>
+      <div class="reasons">
+        <div class="card reason"><div class="n">01</div><div><strong>대기업 직영 매장</strong><p>롯데하이마트 직영점이라 숨은 조건 없이 투명하게 안내합니다.</p></div></div>
+        <div class="card reason"><div class="n">02</div><div><strong>한 자리에서 비교</strong><p>여러 매장을 돌아다닐 필요 없이 한 자리에서 비교해드립니다.</p></div></div>
+        <div class="card reason"><div class="n">03</div><div><strong>구매 후에도 매장 케어</strong><p>설치, 초기 세팅, 사후 문의까지 매장에서 책임집니다.</p></div></div>
+        <div class="card reason"><div class="n">04</div><div><strong>장보면서 편하게 방문</strong><p>롯데마트 2층, 주차 편리 · 매일 저녁 9시까지 운영합니다.</p></div></div>
+      </div>
+    </section>
+
+    <section id="apply">
+      <form action='/thank-you' class='card form-card' id='s26-form' method='POST' name='galaxy-s26-0won' data-netlify='true' netlify-honeypot='bot-field'>
+        <input type="hidden" name="form-name" value="galaxy-s26-0won">
+        <input type="hidden" name="event" value="삼성 Good Start">
+        <p hidden><label>봇 확인용 <input name="bot-field"></label></p>
+        <input type="hidden" name="utm_source" id="utm_source">
+        <input type="hidden" name="utm_medium" id="utm_medium">
+        <input type="hidden" name="utm_campaign" id="utm_campaign">
+        <input type="hidden" name="referrer" id="referrer">
+
+        <div class="form-head">
+          <h3>삼성 Good Start 상담 신청</h3>
+          <p>30초면 끝! 영업시간 내 순차적으로 연락드립니다.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">이름 <i>*</i></label>
+            <input id="name" name="name" type="text" required placeholder="홍길동" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="phone">휴대폰 번호 <i>*</i></label>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" required placeholder="010-0000-0000" pattern="01[016789]-?\d{3,4}-?\d{4}" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="model">관심 모델 <i>*</i></label>
+          <select id="model" name="model" required>
+            <option value="">선택해주세요</option>
+            <option value="[삼성] 갤럭시 S26">갤럭시 S26</option>
+            <option value="[삼성] 갤럭시 S26+">갤럭시 S26+</option>
+            <option value="[삼성] 갤럭시 S26 울트라">갤럭시 S26 울트라</option>
+            <option value="[삼성] TV">TV</option>
+            <option value="[삼성] 냉장고 · 김치냉장고">냉장고 · 김치냉장고</option>
+            <option value="[삼성] 세탁기 · 건조기">세탁기 · 건조기</option>
+            <option value="[삼성] 기타 삼성 제품">기타 삼성 제품</option>
+            <option value="[삼성] 상담 후 결정">상담 후 결정</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>현재 통신사</label>
+          <div class="seg">
+            <input type="radio" id="c1" name="carrier" value="SKT"><label for="c1">SKT</label>
+            <input type="radio" id="c2" name="carrier" value="KT"><label for="c2">KT</label>
+            <input type="radio" id="c3" name="carrier" value="LG U+"><label for="c3">LG U+</label>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="type">가입 유형</label>
+            <select id="type" name="type">
+              <option>상담 후 결정</option>
+              <option>기기변경</option>
+              <option>번호이동</option>
+              <option>신규가입</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calltime">연락 가능 시간</label>
+            <select id="calltime" name="calltime">
+              <option>언제든 가능</option>
+              <option>오전 (10:30~12:00)</option>
+              <option>오후 (12:00~18:00)</option>
+              <option>저녁 (18:00~21:00)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="memo">문의사항 (선택)</label>
+          <textarea id="memo" name="memo" placeholder="관심 상품, 현재 쓰는 제품, 방문 예정일 등을 적어주세요."></textarea>
+        </div>
+
+        <label class="agree all"><input type="checkbox" id="agree-all"><span>전체 동의</span></label>
+        <label class="agree">
+          <input type="checkbox" name="privacy_agree" value="동의" required class="agree-item">
+          <span>[필수] 개인정보 수집·이용 동의 <a href='/privacy' rel='noopener' target='_blank'>보기</a></span>
+        </label>
+
+        <button class="submit" type="submit" id="submit-btn">Good Start 상담 신청하기</button>
+        <div class="error" id="form-error">전송 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 063-226-1400으로 전화주세요.</div>
+        <p class="helptext">신청은 무료이며 구매 의무가 없습니다.</p>
+      </form>
+    </section>
+
+    <section>
+      <div class="card notice">
+        <h3>유의사항</h3>
+        <ul>
+          <li>본 행사는 2027년 1월부터 하이마트 전주롯데마트점에서 진행됩니다.</li>
+          <li>행사 대상 상품과 조건은 상담 시 안내드립니다.</li>
+          <li>휴대폰은 공시지원금·선택약정 등 지원 방식과 통신사·가입유형에 따라 조건이 달라질 수 있습니다.</li>
+          <li>재고 상황에 따라 상품과 조건이 달라질 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="store">
+      <div class="section-title">
+        <small>STORE</small>
+        <h2>매장 안내</h2>
+      </div>
+      <div class="card store">
+        <h3>하이마트 전주롯데마트점</h3>
+        <div class="row"><b>주소</b><span>전주시 완산구 우전로 240 롯데마트 2층 하이마트</span></div>
+        <div class="row"><b>전화</b><span>063-226-1400</span></div>
+        <div class="row"><b>운영시간</b><span>매일 10:30 ~ 21:00</span></div>
+        <div class="store-actions">
+          <a class="primary" href="tel:063-226-1400">전화하기</a>
+          <a href="https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EC%99%84%EC%82%B0%EA%B5%AC%20%EC%9A%B0%EC%A0%84%EB%A1%9C%20240%20%EB%A1%AF%EB%8D%B0%EB%A7%88%ED%8A%B8%202%EC%B8%B5%20%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8" target="_blank" rel="noopener">네이버 지도</a>
+          <a href="#apply">상담 신청</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title"><small>FAQ</small><h2>자주 묻는 질문</h2></div>
+      <div class="card faq">
+        <details open>
+          <summary>어떤 상품이 행사 대상인가요?</summary>
+          <p>품목과 모델에 따라 행사 조건이 다릅니다. 관심 상품을 남겨주시면 상담 때 정확히 안내드립니다.</p>
+        </details>
+        <details>
+          <summary>신청하면 꼭 구매해야 하나요?</summary>
+          <p>아닙니다. 상담 신청은 무료이며 구매 의무가 없습니다. 조건을 들어보시고 편하게 결정하시면 됩니다.</p>
+        </details>
+        <details>
+          <summary>연락은 언제 오나요?</summary>
+          <p>영업시간(10:30~21:00) 내에 신청 순서대로 연락드립니다. 바로 상담을 원하시면 063-226-1400으로 전화주세요.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-box">
+        <strong>하이마트 전주롯데마트점</strong>
+        <p>전주시 완산구 우전로 240 롯데마트 2층 · 063-226-1400<br>행사 내용과 조건은 제조사·통신사 정책 및 재고 상황에 따라 변경될 수 있습니다.</p>
+      </div>
+    </footer>
+  </main>
+
+  <div class="stickybar">
+    <a class="call" href="tel:063-226-1400">전화</a>
+    <a class="reserve" href="#apply">삼성 Good Start 상담신청</a>
+  </div>
+
+  <script>
+    // 휴대폰 번호 자동 하이픈
+    const phone = document.getElementById('phone');
+    phone.addEventListener('input', function(){
+      const v = this.value.replace(/\D/g,'').slice(0,11);
+      this.value = v.length > 7 ? v.replace(/(\d{3})(\d{4})(\d{0,4})/,'$1-$2-$3')
+                 : v.length > 3 ? v.replace(/(\d{3})(\d{0,4})/,'$1-$2') : v;
+    });
+
+    // 유입경로(UTM) 기록
+    const qs = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign'].forEach(k => {
+      document.getElementById(k).value = qs.get(k) || '';
+    });
+    document.getElementById('referrer').value = document.referrer || '직접 유입';
+
+    // 전체 동의
+    const all = document.getElementById('agree-all');
+    const items = [...document.querySelectorAll('.agree-item')];
+    all.addEventListener('change', () => items.forEach(i => i.checked = all.checked));
+    items.forEach(i => i.addEventListener('change', () => all.checked = items.every(x => x.checked)));
+
+    // Netlify Forms 전송 (실패 시 안내)
+    const form = document.getElementById('s26-form');
+    const btn = document.getElementById('submit-btn');
+    const err = document.getElementById('form-error');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      btn.disabled = true; btn.textContent = '신청 중...'; err.style.display = 'none';
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+        if (!res.ok) throw new Error(res.status);
+        location.href = form.getAttribute('action');
+      } catch (_) {
+        err.style.display = 'block';
+        btn.disabled = false; btn.textContent = 'Good Start 상담 신청하기';
+      }
+    });
+  </script>
+<script>
+/* 방문자 집계 (구글 시트로 전송 · 이름·번호 등 개인정보 없음) */
+(function(){
+  var VISIT_URL="https://script.google.com/macros/s/AKfycbxazOfKuf8ir0H-tQH3qjJDp-6Amvk_Ukol9LIhEfBBHOsXUAHTShTpMP5Tg-4Mln7D/exec";
+  var PAGE="samsung";
+  try{
+    if(!VISIT_URL||!/(^|\.)bibimhimart\.ai\.kr$/.test(location.hostname)||navigator.webdriver)return;
+    var vid="";
+    try{vid=localStorage.getItem("bh_vid")||"";if(!vid){vid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("bh_vid",vid);}}catch(e){vid=Math.random().toString(36).slice(2,12);}
+    var ua=navigator.userAgent||"",ref="",src="direct",utm="";
+    try{ref=document.referrer?new URL(document.referrer).hostname:"";}catch(e){}
+    try{utm=(new URLSearchParams(location.search).get("utm_source")||"").toLowerCase();}catch(e){}
+    var t=utm+" "+ref;
+    if(/kakao/.test(utm)||/KAKAOTALK/i.test(ua)||/kakao/.test(ref))src="kakao";
+    else if(/insta|^ig$/.test(utm)||/Instagram/i.test(ua)||/instagram/.test(ref))src="instagram";
+    else if(/naver/.test(t)||/NAVER/.test(ua))src="naver";
+    else if(/google/.test(t))src="google";
+    else if(!utm&&/bibimhimart\.ai\.kr$/.test(ref))src="internal";
+    var u=VISIT_URL+"?t=v&p="+PAGE+"&v="+encodeURIComponent(vid)+"&s="+src;
+    if(window.fetch)fetch(u,{mode:"no-cors",keepalive:true}).catch(function(){});
+    else (new Image()).src=u;
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

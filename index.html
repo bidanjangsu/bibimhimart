@@ -43,6 +43,19 @@ a{color:inherit;text-decoration:none}
 .feature .go{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center}
 
 /* 아이콘 바로가기 */
+.events{margin-top:12px;display:grid;gap:10px}
+.events h3{margin:22px 0 2px;font-size:16px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+.ev{position:relative;display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:16px;padding:18px;background:var(--paper);border:1.5px solid var(--line);transition:transform .15s ease,border-color .15s ease}
+.ev:active{transform:scale(.99)}
+.ev:hover{border-color:var(--ink)}
+.ev .ico{display:grid;place-items:center;width:64px;height:64px;color:#fff}
+.ev .ico svg{width:30px;height:30px}
+.ev .no{display:block;font-size:15px;font-weight:800;color:var(--ink-3)}
+.ev strong{display:block;font-size:22px;font-weight:850;letter-spacing:-.035em;line-height:1.2}
+.ev .sub{display:block;margin-top:2px;font-size:16px;color:var(--ink-2)}
+.ev .arr{width:24px;height:24px}
+.c-samsung{background:#1428a0}.c-lg{background:#a50034}.c-black{background:#111}
+@media (min-width:720px){.events{grid-template-columns:repeat(3,1fr)}.events h3{grid-column:1/-1}.ev{grid-template-columns:1fr;align-items:start;gap:14px;min-height:220px}.ev .arr{position:absolute;right:18px;top:18px}}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .tile{position:relative;display:flex;flex-direction:column;gap:12px;min-height:168px;padding:18px;background:var(--paper);border:1.5px solid var(--line);transition:transform .15s ease,border-color .15s ease}
 .tile:hover{border-color:var(--ink)}
@@ -89,7 +102,7 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <main class="page" id="app">
   <!-- 스크립트가 꺼진 환경용 최소 내용 -->
   <header class="head"><div class="mark">H</div><div><small>롯데하이마트</small><h1>하이마트 전주롯데마트점</h1></div></header>
-  <p><a href="/s26free/">하이마트 연말 세일</a> · <a href="https://blog.naver.com/bibimhimart">네이버 블로그</a> · <a href="https://talk.naver.com/profile/w99tjf5">네이버 톡톡</a> · <a href="https://www.instagram.com/himart_bibimbab/">인스타그램</a> · <a href="https://m.place.naver.com/place/1500064810/home">네이버 플레이스</a></p>
+  <p><a href="/lg/">LG Good Start</a> · <a href="/samsung/">삼성 Good Start</a> · <a href="/school/">신학기 Good Start</a> · <a href="https://blog.naver.com/bibimhimart">네이버 블로그</a> · <a href="https://talk.naver.com/profile/w99tjf5">네이버 톡톡</a> · <a href="https://www.instagram.com/himart_bibimbab/">인스타그램</a> · <a href="https://m.place.naver.com/place/1500064810/home">네이버 플레이스</a></p>
 </main>
 
 <script>
@@ -113,16 +126,22 @@ var STORE = {
 };
 
 var FEATURED = {
-  url: "/s26free/",
-  tag: "진행 중",
-  title: "하이마트 연말",
-  big: "세일",
-  sub: "휴대폰 · 가전 상담 신청",
-  image: "/assets/s26-hero.webp"
+  url: "#events",
+  tag: "2027년 1월부터",
+  title: "27 GOOD START",
+  big: "SALE",
+  sub: "LG · 삼성 · 신학기 행사",
+  image: ""
 };
 
+/* 행사 카드 (위에서부터 순서대로) · color: "lg" · "samsung" · "black" */
+var EVENTS = [
+  { icon:"tv",     color:"lg",      title:"LG Good Start",    sub:"TV · 냉장고 · 세탁기 상담",  url:"/lg/" },
+  { icon:"phone",  color:"samsung", title:"삼성 Good Start",  sub:"갤럭시 · 가전 상담",         url:"/samsung/" },
+  { icon:"laptop", color:"black",   title:"신학기 Good Start", sub:"노트북 · 태블릿 · 휴대폰 상담", url:"/school/" }
+];
+
 var LINKS = [
-  { icon:"phone", hot:true,  top:"하이마트", title:"연말 세일",  sub:"상담 신청", url:"/s26free/" },
   { icon:"blog",  hot:false, color:"naver", top:"네이버",     title:"블로그",    sub:"예약 · 소식",      url:"https://blog.naver.com/bibimhimart" },
   { icon:"chat",  hot:false, color:"naver", top:"네이버",     title:"톡톡",      sub:"1:1 상담",         url:"https://talk.naver.com/profile/w99tjf5" },
   { icon:"camera", hot:false, color:"insta", top:"인스타그램", title:"매장 소식", sub:"@himart_bibimbab", url:"https://www.instagram.com/himart_bibimbab/" },
@@ -146,6 +165,7 @@ var ICONS = {
   fridge:'<rect x="5.5" y="2.5" width="13" height="19"/><path d="M5.5 10h13M9 6v2M9 13v3"/>',
   map:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>',
   call:'<path d="M5 3.5h4l1.5 4.5-2.5 1.5a11 11 0 006 6l1.5-2.5 4.5 1.5v4a2 2 0 01-2 2A16.5 16.5 0 013 5.5a2 2 0 012-2z"/>',
+  laptop:'<rect x="4.5" y="5" width="15" height="10.5"/><path d="M2 19h20"/>',
   link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>'
 };
 function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[k]||ICONS.link)+'</svg>';}
@@ -163,6 +183,12 @@ function ext(u){return /^https?:\/\//.test(u)?' target="_blank" rel="noopener"':
       +(FEATURED.image?'<img src="'+esc(FEATURED.image)+'" alt="'+esc(FEATURED.title)+'" width="878" height="1074">':'')
       +'<span class="go" aria-hidden="true">'+ARROW.replace('class="arr"','width="22" height="22"')+'</span></a>';
   }
+  h+='<section class="events" id="events" aria-label="27 GOOD START SALE 행사"><h3>27 GOOD START SALE</h3>';
+  EVENTS.filter(function(v){return v.url;}).forEach(function(v,i){
+    h+='<a class="ev" href="'+esc(v.url)+'"'+ext(v.url)+'><span class="ico c-'+esc(v.color)+'">'+svg(v.icon)+'</span>'
+      +'<span><small class="no">행사 0'+(i+1)+'</small><strong>'+esc(v.title)+'</strong><span class="sub">'+esc(v.sub)+'</span></span>'+ARROW+'</a>';
+  });
+  h+='</section>';
   h+='<nav class="tiles" aria-label="바로가기">';
   LINKS.filter(function(l){return l.url;}).forEach(function(l){
     h+='<a class="tile'+(l.hot?' hot':'')+'" href="'+esc(l.url)+'"'+ext(l.url)+'>'
