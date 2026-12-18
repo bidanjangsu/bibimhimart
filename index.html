@@ -43,7 +43,7 @@ a{color:inherit;text-decoration:none}
 .feature .go{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center}
 
 /* 아이콘 바로가기 */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
 .tile{position:relative;display:flex;flex-direction:column;gap:12px;min-height:168px;padding:18px;background:var(--paper);border:1.5px solid var(--line);transition:transform .15s ease,border-color .15s ease}
 .tile:hover{border-color:var(--ink)}
 .tile:active{transform:scale(.98)}
@@ -65,7 +65,7 @@ a{color:inherit;text-decoration:none}
 .tile:last-child:nth-child(odd){grid-column:1 / -1;min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap}
 .tile:last-child:nth-child(odd) .sub{margin-top:0;flex-basis:100%;padding-left:68px;margin-top:-10px}
 .tile .t strong{overflow-wrap:anywhere}
-@media (min-width:720px){.page{max-width:900px}.tiles{grid-template-columns:repeat(3,1fr)}.tile:last-child:nth-child(odd){grid-column:auto;min-height:168px;flex-direction:column;align-items:stretch;flex-wrap:nowrap}.tile:last-child:nth-child(odd) .sub{margin-top:auto;padding-left:0;flex-basis:auto}}
+@media (min-width:720px){.page{max-width:900px}.tiles{grid-template-columns:repeat(4,1fr)}.tile:last-child:nth-child(odd){grid-column:auto;min-height:168px;flex-direction:column;align-items:stretch;flex-wrap:nowrap}.tile:last-child:nth-child(odd) .sub{margin-top:auto;padding-left:0;flex-basis:auto}}
 
 /* 매장 정보 */
 .store{margin-top:36px;background:var(--night);color:#fff;padding:24px}
@@ -89,7 +89,7 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <main class="page" id="app">
   <!-- 스크립트가 꺼진 환경용 최소 내용 -->
   <header class="head"><div class="mark">H</div><div><small>롯데하이마트</small><h1>하이마트 전주롯데마트점</h1></div></header>
-  <p><a href="/s26free/">하이마트 연말 세일</a> · <a href="https://blog.naver.com/bibimhimart">네이버 블로그</a> · <a href="https://talk.naver.com/profile/w99tjf5">네이버 톡톡</a> · <a href="https://www.instagram.com/himart_bibimbab/">인스타그램</a> · <a href="https://m.place.naver.com/place/1500064810/home">네이버 플레이스</a></p>
+  <p><a href="https://blog.naver.com/bibimhimart">네이버 블로그</a> · <a href="https://talk.naver.com/profile/w99tjf5">네이버 톡톡</a> · <a href="https://www.instagram.com/himart_bibimbab/">인스타그램</a> · <a href="https://m.place.naver.com/place/1500064810/home">네이버 플레이스</a></p>
 </main>
 
 <script>
@@ -106,28 +106,19 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 var STORE = {
   name: "하이마트 전주롯데마트점",
   brand: "롯데하이마트",
-  intro: "행사 안내, 예약, 상담을 한 곳에서 바로 가실 수 있어요.",
+  intro: "네이버 블로그 · 톡톡 · 인스타그램 · 플레이스로 바로 가실 수 있어요.",
   address: "전주시 완산구 우전로 240 롯데마트 2층 하이마트",
   hours: "매일 10:30 ~ 21:00",
   tel: "063-226-1400"
 };
 
-var FEATURED = {
-  url: "/s26free/",
-  tag: "진행 중",
-  title: "하이마트 연말",
-  big: "세일",
-  sub: "휴대폰 · 가전 상담 신청",
-  image: "/assets/s26-hero.webp"
-};
+var FEATURED = null;
 
 var LINKS = [
-  { icon:"phone", hot:true,  top:"하이마트", title:"연말 세일",  sub:"상담 신청", url:"/s26free/" },
   { icon:"blog",  hot:false, color:"naver", top:"네이버",     title:"블로그",    sub:"예약 · 소식",      url:"https://blog.naver.com/bibimhimart" },
   { icon:"chat",  hot:false, color:"naver", top:"네이버",     title:"톡톡",      sub:"1:1 상담",         url:"https://talk.naver.com/profile/w99tjf5" },
   { icon:"camera", hot:false, color:"insta", top:"인스타그램", title:"매장 소식", sub:"@himart_bibimbab", url:"https://www.instagram.com/himart_bibimbab/" },
-  { icon:"place", hot:false, color:"naver", top:"네이버",     title:"플레이스",  sub:"매장 정보 · 리뷰", url:"https://m.place.naver.com/place/1500064810/home" },
-  { icon:"game",  hot:false, color:"dark",  top:"쉬는 시간",  title:"게임",      sub:"한 판 할까요?",    url:"https://sparkly-platypus-6316a3.netlify.app/" }
+  { icon:"place", hot:false, color:"naver", top:"네이버",     title:"플레이스",  sub:"매장 정보 · 리뷰", url:"https://m.place.naver.com/place/1500064810/home" }
 ];
 
 /* ---------------- 아래는 수정하지 않아도 됩니다 ---------------- */
@@ -172,10 +163,6 @@ function ext(u){return /^https?:\/\//.test(u)?' target="_blank" rel="noopener"':
       +ARROW+'</a>';
   });
   h+='</nav>';
-  h+='<section class="store" aria-label="매장 정보"><h3>'+esc(STORE.name)+'</h3><p>'+esc(STORE.address)+'<br>'+esc(STORE.hours)+'</p>'
-    +'<div class="btns"><a class="primary" href="tel:'+esc(STORE.tel)+'">'+svg('call')+'전화하기</a>'
-    +'<a href="https://map.naver.com/p/search/'+encodeURIComponent(STORE.address)+'" target="_blank" rel="noopener">'+svg('map')+'길찾기</a></div></section>';
-  h+='<p class="foot">'+esc(STORE.tel)+'</p>';
   document.getElementById('app').innerHTML=h;
 })();
 </script>
