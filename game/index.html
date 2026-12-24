@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>점장님 배송 시티</title>
+<meta name="description" content="점장님이 되어 해안 도시를 달리며 가전을 배송하는 3D 게임. 설치 없이 바로 플레이하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="점장님 배송 시티">
+<meta property="og:description" content="냉장고부터 TV까지, 안 부수고 제시간에. 설치 없이 바로 플레이!">
+<meta property="og:url" content="https://bibimhimart.ai.kr/game/">
+<meta name="theme-color" content="#2a1836">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#2a1836;--cream:#fff4e4;--coral:#ff5a4e;--sun:#ffc24b;--teal:#12a59b;--panel:#2a1836e0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#f28f86;color:var(--cream);font:600 15px/1.45 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.big{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400}
+[hidden]{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none;padding:max(12px,env(safe-area-inset-top)) 14px 14px}
+#hud button{pointer-events:auto}
+#map{position:absolute;left:14px;top:14px;width:150px;height:150px;border-radius:50%;border:4px solid var(--cream);background:#54505c;pointer-events:auto;cursor:pointer}
+#zone{position:absolute;left:14px;top:170px;width:150px;text-align:center;font-size:14px;text-shadow:0 1px 4px #2a1836}
+#stat{position:absolute;right:14px;top:12px;text-align:right;text-shadow:0 2px 6px #2a1836b0}
+#money{font-size:34px;line-height:1}
+#heat{font-size:22px;letter-spacing:2px;line-height:1.2;color:#fff4e455}#heat b{color:var(--sun);font-weight:400}#heat.on b{animation:bl .5s steps(2) infinite}
+@keyframes bl{50%{color:#6fb6ff}}
+#clock{font-size:14px}
+.mini{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 12px;margin:6px 0 0 6px;border-radius:12px;background:var(--panel);font-size:14px}
+#job{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--panel);border-radius:14px;padding:10px 16px;width:min(360px,34vw)}
+#job .t{display:flex;justify-content:space-between;gap:10px}#job .t span:last-child{color:var(--sun);white-space:nowrap}
+#job p{margin:0;font-weight:400;font-size:14px}
+.bar{height:9px;border-radius:5px;background:#ffffff2b;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:var(--teal)}
+#toast{position:absolute;left:50%;top:27%;transform:translateX(-50%);width:min(620px,92vw);text-align:center;text-shadow:0 3px 0 #2a1836,0 0 22px #2a183699}
+#toast .big{font-size:clamp(38px,8vw,72px);line-height:1.05;color:var(--sun)}#toast p{margin:6px 0 0;font-size:17px}
+#toast.show{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+#hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:var(--cream);color:var(--ink);border-radius:12px;padding:9px 16px;font-size:16px;text-align:center;max-width:min(520px,60vw)}
+#hint kbd{font:700 14px/1 inherit;font-family:inherit;background:var(--ink);color:var(--cream);border-radius:6px;padding:3px 8px;margin-right:6px}
+#speed{position:absolute;right:18px;bottom:16px;text-align:right;text-shadow:0 2px 6px #2a1836b0;line-height:1}#speed .big{font-size:54px}#speed small{font-size:14px}
+.say{position:absolute;background:var(--cream);color:var(--ink);border-radius:12px;padding:5px 11px;font-size:14px;transform:translate(-50%,-100%);white-space:nowrap}
+.say:after{content:"";position:absolute;left:50%;bottom:-6px;border:6px solid transparent;border-top-color:var(--cream);border-bottom:0;transform:translateX(-50%)}
+#touch{position:absolute;inset:0}
+#stick{position:absolute;left:22px;bottom:26px;width:132px;height:132px;border-radius:50%;background:#2a183666;border:3px solid #fff4e488}
+#knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--cream)}
+.tb{position:absolute;border-radius:50%;display:grid;place-items:center;background:#2a1836a8;border:3px solid #fff4e499!important;font-size:15px;touch-action:none!important}
+.tb.on{background:var(--teal)}
+#bGo{right:18px;bottom:30px;width:96px;height:96px;background:#12a59bd0;font-size:18px}#bBr{right:124px;bottom:22px;width:74px;height:74px}#bAct{right:22px;bottom:142px;width:80px;height:80px;background:var(--coral);font-size:14px;line-height:1.15}#bHb{right:118px;bottom:108px;width:58px;height:58px;font-size:13px}
+.ov{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:18px;background:#2a1836b8;touch-action:pan-y}
+.card{width:min(760px,100%);background:var(--ink);border-radius:20px;padding:22px}
+.card h2{font-size:32px;line-height:1.1;margin:0 0 4px}.card h3{font-size:16px;margin:18px 0 8px}.card p{margin:0;font-weight:400}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.jobs button{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:5px}
+.jobs button:hover{background:#ffe3b8}.jobs .big{font-size:22px;line-height:1.1}.jobs em{font-style:normal;font-weight:400;font-size:14px;flex:1}.jobs strong{color:#c22e26;font-size:18px}
+.ups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ups button{background:#45305a;border-radius:12px;padding:10px;min-height:44px;font-size:14px;text-align:left}.ups button:disabled{opacity:.5;cursor:default}.ups span{display:block;color:var(--sun)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.row button{min-height:46px;padding:0 18px;border-radius:12px;background:#45305a}.row .home{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;background:#45305a;color:inherit;text-decoration:none}
+.row .go,#start{background:var(--coral);color:#fff}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;font-weight:400;margin:12px 0 0}.keys b{color:var(--sun)}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:clamp(20px,5vw,56px)}
+#title h1{margin:0;font-size:clamp(56px,9.5vw,124px);line-height:.92;color:var(--cream);text-shadow:0 5px 0 #c22e26,0 12px 40px #2a183680;max-width:5.4em}
+#title p{margin:10px 0 0;font-size:18px;text-shadow:0 1px 8px #2a1836}
+#start{font-size:26px;min-height:64px;padding:0 38px;border-radius:16px;box-shadow:0 6px 0 #b22c24;align-self:flex-start}#start:active{transform:translateY(4px);box-shadow:0 2px 0 #b22c24}#start:disabled{background:#8a6f80;box-shadow:none}
+#bigmap canvas{width:min(84vmin,720px);height:min(84vmin,720px);border-radius:16px;border:4px solid var(--cream)}
+#fade{position:fixed;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .25s}
+@media(max-width:760px){#map{width:104px;height:104px}#zone{top:122px;width:104px;font-size:13px}#money{font-size:26px}#heat{font-size:18px}
+#job{top:148px;left:14px;right:14px;width:auto;transform:none;padding:8px 14px}#toast{top:32%}.jobs{grid-template-columns:1fr}.jobs em{flex:none}.ups{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{grid-template-columns:1fr}.ov{align-items:start}}
+@media(max-height:520px){#map{width:104px;height:104px}#zone{top:120px;width:104px;font-size:13px}.jobs{grid-template-columns:repeat(3,minmax(0,1fr))}.jobs button{padding:10px}.ov{align-items:start;padding:10px}.card{padding:14px}.ups{grid-template-columns:repeat(4,minmax(0,1fr))}#title h1{font-size:64px}}
+body.touch #hint{bottom:auto;top:58%;max-width:80vw;font-size:15px}body.touch #speed{right:auto;left:50%;transform:translateX(-50%);bottom:14px;text-align:center}body.touch #speed .big{font-size:34px}#bHb{white-space:nowrap;font-size:12px!important}#money{white-space:nowrap}@media(orientation:portrait){body.touch #speed{left:auto;right:16px;bottom:auto;top:236px;transform:none}}
+@media(max-height:520px){body.touch #hint{top:auto;bottom:66px;max-width:44vw}}
+@media(prefers-reduced-motion:reduce){#toast.show,#heat.on b{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D 게임 화면"></canvas>
+<div id="hud" hidden>
+  <canvas id="map" width="300" height="300" role="button" aria-label="큰 지도 열기"></canvas><div id="zone"></div>
+  <div id="stat"><div id="money" class="big">₩0</div><div id="heat" aria-label="민원 단계"></div><div id="clock"></div><button class="mini" id="bRadio">라디오</button><button class="mini" id="bMenu">메뉴</button></div>
+  <div id="job" hidden><div class="t"><span id="jName"></span><span id="jTime"></span></div><p id="jDest"></p><div class="bar"><i id="jBar"></i></div></div>
+  <div id="toast"></div><div id="says"></div>
+  <div id="touch" hidden><div id="stick"><div id="knob"></div></div><button class="tb" id="bHb">드리프트</button><button class="tb" id="bBr">브레이크</button><button class="tb big" id="bGo">가속</button><button class="tb" id="bAct">행동</button></div>
+  <div id="speed" hidden><span class="big" id="kmh">0</span> <small>km/h</small></div>
+  <div id="hint" hidden></div>
+</div>
+<div id="title"><div><h1 class="big">점장님<br>배송 시티</h1><p>노을 지는 해안 도시에서 냉장고부터 TV까지, 안 부수고 제시간에.</p></div><button id="start" class="big" disabled>도시 준비 중</button></div>
+<div class="ov" id="shop" hidden><div class="card"><h2 class="big">배송 접수대</h2><p id="shopMsg"></p><div class="jobs" id="jobs"></div><h3>트럭 업그레이드</h3><div class="ups" id="ups"></div><div class="row"><button id="shopX">그냥 둘러보기</button></div></div></div>
+<div class="ov" id="menu" hidden><div class="card"><h2 class="big">잠시 쉬는 중</h2><p id="rank"></p>
+  <div class="keys" id="keys"></div>
+  <div class="row"><button class="go" id="mGo">계속하기</button><button id="mTruck">트럭 부르기</button><button id="mDrop">배송 포기</button><button id="mSound">소리 끄기</button><button id="mReset">처음부터</button><a class="home" href="/">매장 홈페이지</a></div></div></div>
+<div class="ov" id="bigmap" hidden><canvas width="1000" height="1000"></canvas></div>
+<div id="fade"></div>
+<script src="three.min.js"></script>
+<script src="world.js"></script>
+<script src="actors.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
