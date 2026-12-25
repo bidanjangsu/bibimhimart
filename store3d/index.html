@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>매장 쿠폰 찾기 | 롯데하이마트 효자점</title>
+<meta name="description" content="롯데하이마트 효자점 1·2층 매장을 3D로 둘러보며 코너마다 숨은 쿠폰 5장을 모아 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="매장 쿠폰 찾기 | 롯데하이마트 효자점">
+<meta property="og:description" content="1·2층 매장을 돌아다니며 쿠폰 5장을 모으면 5만원 할인쿠폰!">
+<meta property="og:url" content="https://bibimhimart.ai.kr/store3d/">
+<meta name="theme-color" content="#e60012">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+@font-face{font-family:"Pretendard";src:url("/assets/PretendardVariable.woff2") format("woff2-variations");font-weight:100 900;font-display:swap}
+:root{--red:#e60012;--ink:#1d1d24;--gold:#ffc21a;--panel:#ffffffeb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#dfe9f1;color:var(--ink);font:600 15px/1.45 "Pretendard","Apple SD Gothic Neo",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none;padding:max(10px,env(safe-area-inset-top)) 12px 12px}
+#mapbox{position:absolute;left:12px;top:max(10px,env(safe-area-inset-top));background:var(--panel);border-radius:14px;padding:8px;box-shadow:0 4px 14px #0002}
+#mapbox .row{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13px}
+#floor{background:var(--red);color:#fff;border-radius:8px;padding:1px 8px;font-weight:800}
+#map{display:block;width:154px;height:99px;border-radius:8px}
+#cp{position:absolute;right:12px;top:max(10px,env(safe-area-inset-top));background:var(--panel);border-radius:14px;padding:9px 11px;box-shadow:0 4px 14px #0002;text-align:right}
+#cp .n{font-size:20px;font-weight:900}#cp .n b{color:var(--red)}
+#slots{display:flex;gap:4px;margin-top:5px;justify-content:flex-end}
+#slots i{width:18px;height:12px;border-radius:3px;background:#0001;border:1.5px dashed #0003}
+#slots i.on{background:var(--gold);border:1.5px solid #c58a00}
+#hint{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-size:14px;text-align:center;width:max-content;max-width:min(560px,86vw)}
+#toast{position:absolute;left:50%;top:30%;transform:translateX(-50%);text-align:center;width:min(560px,92vw);pointer-events:none}
+#toast .big{display:inline-block;background:var(--gold);color:var(--ink);font-size:clamp(22px,5.5vw,34px);font-weight:900;padding:8px 20px;border-radius:16px;box-shadow:0 6px 0 #c58a00,0 10px 30px #0003}
+#toast p{margin:12px 0 0;font-size:16px;color:#fff;text-shadow:0 2px 6px #000a}
+#toast.show{animation:pop .4s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:translateX(-50%) scale(.5);opacity:0}}
+#joy{position:fixed;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:#ffffff40;border:2px solid #ffffff90;pointer-events:none}
+#joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fffd;box-shadow:0 2px 8px #0003}
+.ov{position:fixed;inset:0;display:grid;place-items:center;background:#1d1d24b8;padding:18px;overflow:auto;touch-action:pan-y}
+.card{background:#fff;border-radius:22px;padding:24px 22px;width:min(440px,100%);text-align:center;box-shadow:0 20px 60px #0005}
+.card .tag{display:inline-block;background:#e6001214;color:var(--red);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+.card h1{margin:10px 0 6px;font-size:34px;line-height:1.15;font-weight:900;letter-spacing:-.5px}
+.card h1 em{font-style:normal;color:var(--red)}
+.card p{margin:8px 0;font-weight:500;color:#444}
+.card ul{list-style:none;padding:0;margin:14px 0;text-align:left;background:#f5f5f7;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:500}
+.card li{margin:4px 0}.card li b{color:var(--ink)}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;background:var(--red);color:#fff;font-size:17px;font-weight:800;margin-top:10px}
+.btn.sub{background:#f0f0f3;color:var(--ink)}
+.fine{font-size:12.5px!important;color:#777!important}
+#couponImg{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:14px;margin:12px 0 4px;background:#f5f5f7;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+@media (min-width:900px){#map{width:210px;height:135px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" hidden>
+  <div id="mapbox"><div class="row"><span id="floor">1F</span><span id="zone">입구</span></div><canvas id="map" width="308" height="198"></canvas></div>
+  <div id="cp"><div class="n">쿠폰 <b id="cnt">0</b>/5</div><div id="slots"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div id="toast"></div>
+  <div id="hint">빛나는 쿠폰을 찾아 가까이 가 보세요</div>
+</div>
+<div id="joy" hidden><i></i></div>
+
+<div class="ov" id="title">
+  <div class="card">
+    <span class="tag">롯데하이마트 효자점</span>
+    <h1>매장 <em>쿠폰</em> 찾기</h1>
+    <p>1층·2층 매장을 돌아다니며 코너에 숨은 쿠폰 5장을 모아 보세요. 다 모으면 매장에서 쓸 수 있는 <b>5만원 할인쿠폰</b>을 드려요.</p>
+    <ul>
+      <li>🎟️ <b>1층</b> 핸드폰 · TV · 세탁기·건조기 코너에 3장</li>
+      <li>🎟️ <b>2층</b> 주방가전 · 웨딩 상담 코너에 2장</li>
+      <li>📱 휴대폰: 왼쪽을 누른 채 밀어서 이동, 오른쪽을 밀어서 시점 돌리기</li>
+      <li>💻 PC: WASD·방향키로 이동, 마우스 드래그로 시점 돌리기</li>
+    </ul>
+    <button class="btn" id="startBtn">입장하기</button>
+    <button class="btn sub" id="myBtn" hidden>내 쿠폰 다시 보기</button>
+    <p class="fine">할인쿠폰은 1인 1회만 사용할 수 있습니다.</p>
+  </div>
+</div>
+
+<div class="ov" id="done" hidden>
+  <div class="card">
+    <span class="tag">쿠폰 5장 모두 모았어요!</span>
+    <h1><em>5만원</em> 할인쿠폰</h1>
+    <img id="couponImg" alt="롯데하이마트 효자점 5만원 할인쿠폰">
+    <p class="fine">이미지를 길게 누르거나 아래 버튼으로 저장하세요.</p>
+    <button class="btn" id="saveBtn">쿠폰 이미지 저장</button>
+    <button class="btn sub" id="closeBtn">매장 계속 둘러보기</button>
+    <p class="fine">1인 1회만 사용 가능 · 매장 직원에게 이 쿠폰을 보여 주세요.</p>
+  </div>
+</div>
+
+<script src="three.min.js"></script>
+<script>
+(async () => {
+'use strict';
+const T = THREE, PI = Math.PI, H = 4.5, HX = 14, HZ = 9;
+const STORE = '롯데하이마트 효자점', KEY = 'himart-hyoja-coupon-v1';
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const angDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+const isTouch = matchMedia('(pointer: coarse)').matches;
+await Promise.race([document.fonts.load('900 40px Pretendard').catch(() => 0), new Promise(r => setTimeout(r, 3000))]);
+
+/* ---------- 저장 (1인 1회: 이 기기에서 한 번만 발급) ---------- */
+let save = { got: [], code: null, date: null };
+try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.got)) save = { ...save, ...d }; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+
+/* ---------- 렌더러 ---------- */
+const R = new T.WebGLRenderer({ canvas: $('c'), antialias: true });
+R.setPixelRatio(Math.min(devicePixelRatio, isTouch ? 1.75 : 2));
+const scene = new T.Scene();
+scene.background = new T.Color('#cfe3f2');
+const cam = new T.PerspectiveCamera(62, 1, .1, 120);
+scene.add(new T.HemisphereLight(0xffffff, 0xd9d2c8, 1.25));
+const sun = new T.DirectionalLight(0xffffff, .9); sun.position.set(6, 20, -10); scene.add(sun);
+const resize = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < .8 ? 72 : 62; cam.updateProjectionMatrix(); };
+addEventListener('resize', resize); resize();
+
+/* ---------- 도우미 ---------- */
+const mats = {};
+const M = c => mats[c] || (mats[c] = new T.MeshLambertMaterial({ color: c }));
+const boxG = new T.BoxGeometry(1, 1, 1), cylG = new T.CylinderGeometry(1, 1, 1, 24), ballG = new T.SphereGeometry(1, 20, 14);
+const solids = { 1: [], 2: [] };
+const base = f => (f - 1) * H;
+function solid(f, x0, z0, x1, z1) { solids[f].push({ x0: Math.min(x0, x1) - .04, z0: Math.min(z0, z1) - .04, x1: Math.max(x0, x1) + .04, z1: Math.max(z0, z1) + .04 }); }
+// 상자: 바닥(y) 기준으로 놓기. o.s=충돌, o.m=재질, o.ry=회전
+function B(f, w, h, d, x, y, z, c, o = {}) {
+  const m = new T.Mesh(o.g || boxG, o.m || M(c));
+  m.scale.set(w, h, d); m.position.set(x, base(f) + y + h / 2, z);
+  if (o.ry) m.rotation.y = o.ry;
+  scene.add(m);
+  if (o.s) { const q = o.ry && Math.abs(Math.sin(o.ry)) > .7; const hw = (q ? d : w) / 2, hd = (q ? w : d) / 2; solid(f, x - hw, z - hd, x + hw, z + hd); }
+  return m;
+}
+const C = (f, r, h, x, y, z, c, o = {}) => B(f, r * 2, h, r * 2, x, y, z, c, { ...o, g: cylG });
+function canvasTex(w, h, draw) {
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); draw(g, w, h);
+  const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+const FONT = '"Pretendard","Apple SD Gothic Neo",sans-serif';
+const SIGNS = [];
+function sign(text, sub, x, y, z, f, wm = 2.6, bg = '#e60012') {
+  wm *= .8;
+  const tex = canvasTex(640, sub ? 200 : 150, (g, w, h) => {
+    rr(g, 6, 6, w - 12, h - 12, 34); g.fillStyle = bg; g.fill(); g.lineWidth = 8; g.strokeStyle = '#fff'; g.stroke();
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `900 ${sub ? 70 : 76}px ${FONT}`; g.fillText(text, w / 2, sub ? 78 : h / 2 + 4, w - 50);
+    if (sub) { g.font = `700 40px ${FONT}`; g.fillStyle = '#ffffffd0'; g.fillText(sub, w / 2, 148, w - 50); }
+  });
+  const s = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true })); SIGNS.push(s);
+  s.scale.set(wm, wm * (sub ? 200 : 150) / 640, 1); s.position.set(x, base(f) + Math.max(y, 3.55), z); scene.add(s); return s;
+}
+function panel(text, w, h, x, y, z, ry, f, bg = '#e60012', fg = '#fff', size = 0.62) {
+  const tex = canvasTex(1024, Math.round(1024 * h / w), (g, W, Hh) => { g.fillStyle = bg; g.fillRect(0, 0, W, Hh); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${Math.round(Hh * size)}px ${FONT}`; g.fillText(text, W / 2, Hh / 2 + 4, W - 40); });
+  const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tex }));
+  m.position.set(x, base(f) + y, z); m.rotation.y = ry; scene.add(m); return m;
+}
+const screenTex = (a, b) => canvasTex(256, 144, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff55'; g.beginPath(); g.arc(w * .7, h * .38, 30, 0, 7); g.fill(); g.fillStyle = '#ffffff30'; g.fillRect(0, h * .72, w, h * .28); });
+function screen(f, w, h, x, y, z, ry, a, b) {
+  const grp = new T.Group(); grp.position.set(x, base(f) + y, z); grp.rotation.y = ry; scene.add(grp);
+  const fr = new T.Mesh(boxG, M('#18181c')); fr.scale.set(w + .06, h + .06, .06); grp.add(fr);
+  const sc = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: screenTex(a, b) })); sc.position.z = .032; grp.add(sc);
+  return grp;
+}
+
+/* ---------- 건물 ---------- */
+const tile = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#efece7'; g.fillRect(0, 0, w, h); g.fillStyle = '#e4e0d9'; g.fillRect(0, 0, w / 2, h / 2); g.fillRect(w / 2, h / 2, w / 2, h / 2); g.strokeStyle = '#d3cec6'; g.lineWidth = 3; g.strokeRect(0, 0, w, h); g.strokeRect(0, 0, w / 2, h / 2); });
+tile.wrapS = tile.wrapT = T.RepeatWrapping;
+const tileMat = new T.MeshLambertMaterial({ map: tile });
+function floorPatch(y, x0, z0, x1, z1) {
+  const w = x1 - x0, d = z1 - z0, g = new T.PlaneGeometry(w, d), uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 1.6, uv.getY(i) * d / 1.6);
+  const m = new T.Mesh(g, tileMat); m.rotation.x = -PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); scene.add(m);
+}
+// 에스컬레이터: x -3 → 6 (9m 동안 4.5m 상승), z 5.5 ~ 7.5
+const RX0 = -3, RX1 = 6, RZ0 = 5.5, RZ1 = 7.5;
+const inRamp = (x, z) => x > RX0 && x < RX1 && z > RZ0 && z < RZ1;
+
+// 1층 바닥 + 천장(2층 슬래브)
+floorPatch(0, -HX, -HZ, HX, HZ);
+const slab = (x0, z0, x1, z1) => { B(1, x1 - x0, .3, z1 - z0, (x0 + x1) / 2, H - .3, (z0 + z1) / 2, '#fbfbfa'); floorPatch(H + .001, x0, z0, x1, z1); };
+slab(-HX, -HZ, HX, RZ0); slab(-HX, RZ1, HX, HZ); slab(-HX, RZ0, RX0, RZ1); slab(RX1, RZ0, HX, RZ1);
+B(2, 28, .2, 18, 0, H, 0, '#fbfbfa'); // 2층 천장 (y = 2H)
+// 조명 패널
+const lightM = new T.MeshBasicMaterial({ color: '#ffffff' });
+for (let f = 1; f <= 2; f++) for (let x = -11; x <= 11; x += 5.5) for (let z = -6; z <= 6; z += 4) if (!(f === 1 && z === 6 && x > -4 && x < 7)) B(f, 2.2, .03, .5, x, H - (f === 1 ? .34 : .04), z, '', { m: lightM });
+// 벽
+const wallM = M('#f6f4f1'), bandM = M('#e60012');
+for (let f = 1; f <= 2; f++) {
+  B(f, 28.6, H, .3, 0, 0, HZ + .15, '', { m: wallM });
+  B(f, .3, H, 18, -HX - .15, 0, 0, '', { m: wallM }); B(f, .3, H, 18, HX + .15, 0, 0, '', { m: wallM });
+  if (f === 1) { B(1, 11, H, .3, -8.5, 0, -HZ - .15, '', { m: wallM }); B(1, 11, H, .3, 8.5, 0, -HZ - .15, '', { m: wallM }); B(1, 6, 1.3, .3, 0, 3.2, -HZ - .15, '', { m: wallM }); }
+  else B(2, 28.6, H, .3, 0, 0, -HZ - .15, '', { m: wallM });
+  // 빨간 띠
+  B(f, 28, .28, .02, 0, 3.45, HZ - .01, '', { m: bandM }); B(f, .02, .28, 18, -HX + .01, 3.45, 0, '', { m: bandM }); B(f, .02, .28, 18, HX - .01, 3.45, 0, '', { m: bandM });
+  B(f, 28, .12, .04, 0, 0, HZ - .02, '#d9d4cc'); B(f, 28, .12, .04, 0, 0, -HZ + .02, '#d9d4cc'); B(f, .04, .12, 18, -HX + .02, 0, 0, '#d9d4cc'); B(f, .04, .12, 18, HX - .02, 0, 0, '#d9d4cc');
+}
+// 입구 유리문
+const glassM = new T.MeshLambertMaterial({ color: '#bfe3f7', transparent: true, opacity: .45 });
+B(1, 6, 3.2, .06, 0, 0, -HZ - .05, '', { m: glassM }); B(1, .08, 3.2, .1, 0, 0, -HZ, '#9aa3ab');
+panel('롯데하이마트 효자점', 6, .9, 0, 3.75, -HZ + .01, 0, 1);
+// 2층 창
+for (const x of [-9, -3, 3, 9]) B(2, 4.2, 1.6, .04, x, 1.3, -HZ + .02, '', { m: glassM });
+panel('2F  주방·생활가전 · 웨딩 · 인테리어', 9, .8, 0, 3.75, -HZ + .03, 0, 2, '#1d1d24');
+
+// 에스컬레이터
+{
+  const L = Math.hypot(RX1 - RX0, H), a = Math.atan2(H, RX1 - RX0), cx = (RX0 + RX1) / 2, cz = (RZ0 + RZ1) / 2;
+  const steps = canvasTex(64, 512, (g, w, h) => { g.fillStyle = '#5b6168'; g.fillRect(0, 0, w, h); g.fillStyle = '#7d848c'; for (let i = 0; i < h; i += 16) g.fillRect(0, i, w, 8); g.fillStyle = '#ffd21a'; g.fillRect(0, 0, 6, h); g.fillRect(w - 6, 0, 6, h); });
+  steps.wrapT = T.RepeatWrapping; steps.repeat.set(1, 3);
+  const r = new T.Mesh(boxG, [M('#5b6168'), M('#5b6168'), new T.MeshLambertMaterial({ map: steps }), M('#5b6168'), M('#5b6168'), M('#5b6168')]);
+  r.scale.set(L, .2, RZ1 - RZ0); r.rotation.set(0, 0, a);
+  r.position.set(cx, H / 2 - .08, cz); scene.add(r);
+  // 아래 받침 (삼각 기둥)
+  const sh = new T.Shape(); sh.moveTo(RX0, 0); sh.lineTo(RX1, 0); sh.lineTo(RX1, H - .2); sh.closePath();
+  const wedge = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: RZ1 - RZ0 + .4, bevelEnabled: false }), M('#c9ced3'));
+  wedge.position.z = RZ0 - .2; wedge.position.y = -.01; scene.add(wedge);
+  for (const z of [RZ0 - .05, RZ1 + .05]) {
+    const gl = new T.Mesh(boxG, glassM); gl.scale.set(L, .95, .05); gl.rotation.z = a; gl.position.set(cx, H / 2 + .55, z); scene.add(gl);
+    const hr = new T.Mesh(boxG, M('#202226')); hr.scale.set(L + .6, .09, .12); hr.rotation.z = a; hr.position.set(cx, H / 2 + 1.05, z); scene.add(hr);
+  }
+  // 충돌: 1층에서는 옆과 높은 쪽 막기, 2층에서는 옆과 낮은 쪽 막기
+  solid(1, RX0, RZ0 - .3, RX1 + .3, RZ0); solid(1, RX0, RZ1, RX1 + .3, RZ1 + .3); solid(1, RX1, RZ0, RX1 + .3, RZ1);
+  solid(2, RX0 - .3, RZ0 - .3, RX1, RZ0); solid(2, RX0 - .3, RZ1, RX1, RZ1 + .3); solid(2, RX0 - .3, RZ0, RX0, RZ1);
+  B(2, RX1 - RX0, 1, .05, cx, 0, RZ0 - .15, '', { m: glassM }); B(2, RX1 - RX0, 1, .05, cx, 0, RZ1 + .15, '', { m: glassM }); B(2, .05, 1, RZ1 - RZ0 + .3, RX0 - .15, 0, cz, '', { m: glassM });
+  B(2, RX1 - RX0, .08, .1, cx, 1, RZ0 - .15, '#202226'); B(2, RX1 - RX0, .08, .1, cx, 1, RZ1 + .15, '#202226'); B(2, .1, .08, RZ1 - RZ0 + .3, RX0 - .15, 1, cz, '#202226');
+  sign('에스컬레이터', '↑ 2층 주방·웨딩', -4.6, 3.1, cz, 1, 2.6, '#1d1d24');
+  sign('에스컬레이터', '↓ 1층 핸드폰·TV', 7.6, 3.1, cz, 2, 2.6, '#1d1d24');
+}
+
+/* ---------- 1층 코너 ---------- */
+const WHITE = '#f4f4f2', SILVER = '#c9cdd2', DARK = '#2b2d33', WOOD = '#d8b98e';
+// 핸드폰 (앞 왼쪽)
+function phoneTable(x, z) {
+  B(1, 2.4, .86, 1, x, 0, z, WHITE, { s: 1 }); B(1, 2.46, .05, 1.06, x, .86, z, '#e9e6e1');
+  for (let i = 0; i < 5; i++) { const px = x - .96 + i * .48; B(1, .05, .1, .05, px, .91, z, '#9aa0a6'); const p = B(1, .09, .18, .012, px, .98, z - .02, i % 2 ? '#1b1c20' : '#d8dce2'); p.rotation.x = -.35; }
+}
+phoneTable(-11.5, -6); phoneTable(-8.4, -3.6);
+B(1, .25, 2.4, 6, -13.85, 0, -5.5, '#ffffff', { s: 1 });
+for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) B(1, .1, .36, .26, -13.68, .6 + j * .6, -7.6 + i * 1.4, ['#e60012', '#1d1d24', '#4a90d9'][(i + j) % 3]);
+sign('핸드폰', '스마트폰 · 태블릿', -10, 3.2, -5.2, 1);
+// 애플 제품 (앞 오른쪽)
+function appleTable(x, z) {
+  B(1, 3, .82, 1.1, x, 0, z, WOOD, { s: 1 });
+  for (let i = 0; i < 3; i++) { const px = x - 1 + i, lb = B(1, .5, .02, .34, px, .82, z, '#d9dbde'); const sc = B(1, .5, .32, .015, px, .83, z + .17, '#d9dbde'); sc.position.y += .14; sc.rotation.x = -.22; }
+  for (let i = 0; i < 4; i++) B(1, .1, .012, .2, x - 1.2 + i * .8, .82, z - .42, '#e8e8ea');
+}
+appleTable(9.6, -6.6); appleTable(9.6, -3.8);
+B(1, .25, 2.6, 6, 13.85, 0, -5.5, '#ffffff', { s: 1 });
+screen(1, 2.6, 1.4, 13.7, 1.8, -5.5, -PI / 2, '#f2f2f2', '#c8d4e4');
+sign('애플 제품', '노트북 · 태블릿 · 스마트폰', 10, 3.2, -5.2, 1);
+// TV (뒤 왼쪽)
+[[2, '#1a4d8f', '#58c2f0'], [4.3, '#c2185b', '#ffb74d'], [6.6, '#1b5e20', '#a5d6a7']].forEach(([z, a, b]) => screen(1, 2, 1.15, -13.92, 1.9, z, PI / 2, a, b));
+[[-12, '#4527a0', '#f48fb1'], [-9.4, '#00695c', '#80deea']].forEach(([x, a, b]) => screen(1, 2, 1.15, x, 1.9, HZ - .08, PI, a, b));
+B(1, 2.4, .5, .6, -10, 0, 4.4, DARK, { s: 1 });
+screen(1, 1.7, 1, -10.4, 1.05, 4.4, -PI / 2 + .25, '#ff7043', '#ffd54f'); screen(1, 1.7, 1, -9.6, 1.05, 4.4, PI / 2 + .25, '#3949ab', '#4fc3f7');
+B(1, 1.6, .5, .55, -11.5, 0, 2.4, '#3a3c42', { s: 1 }); B(1, 1.1, .7, .2, -11.5, .5, 2.55, '#18181c');
+sign('TV', '대형 TV · 사운드바', -10, 3.2, 5.4, 1);
+// 세탁기·건조기 (뒤 오른쪽)
+function washer(x, z, ry, y = 0, c = WHITE) {
+  const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g);
+  const b = new T.Mesh(boxG, M(c)); b.scale.set(.68, .85, .7); b.position.y = .425; g.add(b);
+  const ring = new T.Mesh(cylG, M('#9aa0a6')); ring.scale.set(.24, .04, .24); ring.rotation.x = PI / 2; ring.position.set(0, .4, .36); g.add(ring);
+  const glass = new T.Mesh(cylG, M('#3b4652')); glass.scale.set(.18, .05, .18); glass.rotation.x = PI / 2; glass.position.set(0, .4, .37); g.add(glass);
+  const pn = new T.Mesh(boxG, M('#d5d8dc')); pn.scale.set(.6, .08, .02); pn.position.set(0, .76, .36); g.add(pn);
+}
+for (let i = 0; i < 5; i++) { const x = 8.2 + i * .95; washer(x, HZ - .45, PI, 0, i % 2 ? WHITE : '#8a9099'); if (i % 2) washer(x, HZ - .45, PI, .87, '#8a9099'); }
+solid(1, 7.8, HZ - .85, 12.4, HZ);
+for (let i = 0; i < 4; i++) washer(HX - .45, 1.6 + i * .95, -PI / 2, 0, i % 2 ? '#c9b8a6' : WHITE);
+solid(1, HX - .85, 1.1, HX, 5);
+B(1, 2.4, .12, 1.2, 10.3, 0, 3, '#e9e6e1', { s: 1 }); washer(9.8, 3, 0, .12); washer(10.8, 3, 0, .12, '#8a9099');
+sign('세탁기·건조기', '드럼세탁기 · 건조기', 10.4, 3.2, 5.2, 1, 3.6);
+// 에어컨 (가운데)
+B(1, 5.4, .1, 1.6, .6, 0, .6, '#e9e6e1', { s: 1 });
+for (let i = 0; i < 4; i++) { const x = -1.2 + i * 1.2; B(1, .46, 1.8, .34, x, .1, .5, WHITE); B(1, .03, 1.2, .01, x, .45, .33, '#7fc8f8'); }
+B(1, 5.4, 2.3, .14, .6, 0, 1.55, '#ffffff', { s: 1 });
+for (const x of [-.8, 2]) { B(1, 1, .32, .24, x, 1.7, 1.36, WHITE); B(1, .9, .03, .01, x, 1.76, 1.23, '#cfd6dc'); }
+sign('에어컨', '스탠드 · 벽걸이', .6, 3.3, .6, 1);
+// 안내 데스크
+B(1, 1.8, 1, .6, 4.5, 0, -7.4, '#e60012', { s: 1 }); B(1, 1.9, .05, .7, 4.5, 1, -7.4, WHITE);
+panel('안내', 1.2, .4, 4.5, .55, -7.71, PI, 1);
+
+/* ---------- 2층 코너 ---------- */
+// 웨딩 전문 상담 (앞 왼쪽)
+function talkTable(x, z) {
+  C(2, .6, .74, x, 0, z, WHITE, { s: 1 }); C(2, .08, .02, x, .74, z, '#f8bbd0');
+  for (const a of [0, PI]) { const cx = x + Math.cos(a) * .95, cz = z + Math.sin(a) * .95; B(2, .44, .45, .44, cx, 0, cz, '#f3e5d8', { s: 1 }); B(2, .06, .5, .44, cx + Math.cos(a) * .2, .45, cz, '#f3e5d8'); }
+  C(2, .05, .25, x, .76, z, '#ffffff'); B(2, .16, .14, .16, x, 1, z, '#f48fb1', { g: ballG });
+}
+talkTable(-11.4, -6.6); talkTable(-7.4, -4);
+{ const arch = new T.Mesh(new T.TorusGeometry(1.4, .1, 10, 30, PI), M('#fce4ec')); arch.position.set(-13.8 + .01, base(2), -5.5); arch.rotation.y = PI / 2; scene.add(arch);
+  for (let i = 0; i <= 10; i++) { const a = i / 10 * PI; B(2, .2, .2, .2, -13.75, Math.sin(a) * 1.4 - .1, -5.5 + Math.cos(a) * 1.4, ['#f48fb1', '#ffffff', '#f8bbd0'][i % 3], { g: ballG }); } }
+B(2, .1, 2.4, 3.6, -13.88, 0, -5.5, '#fff7f9');
+B(2, 4, 1.2, .1, -9.5, 0, -1.8, '#fff7f9', { s: 1 });
+sign('웨딩 전문 상담', '혼수 가전 상담', -9.5, 3.2, -5, 2, 3.6, '#d81b60');
+// 인테리어 공간 (뒤 왼쪽)
+B(2, 4.6, .02, 3.4, -10.5, 0, 5.2, '#cbb79c');
+B(2, 2.6, .42, .9, -10.5, 0, 3.4, '#8d9aa8', { s: 1 }); B(2, 2.6, .5, .25, -10.5, .42, 3.0, '#8d9aa8'); B(2, .25, .3, .9, -11.7, .42, 3.4, '#8d9aa8'); B(2, .25, .3, .9, -9.3, .42, 3.4, '#8d9aa8');
+B(2, 1.2, .38, .6, -10.5, 0, 5, WOOD, { s: 1 });
+B(2, 4.4, 2.6, .12, -10.5, 0, HZ - .1, '#e8dfd3', { s: 1 }); screen(2, 2.2, 1.25, -10.5, 1.5, HZ - .2, PI, '#6d4c41', '#ffcc80'); B(2, 2.6, .35, .4, -10.5, 0, HZ - .4, WOOD, { s: 1 });
+C(2, .18, .06, -13, 0, 6.8, DARK); C(2, .025, 1.6, -13, 0, 6.8, DARK); C(2, .26, .3, -13, 1.6, 6.8, '#fff3e0');
+C(2, .28, .5, -7.7, 0, 7.6, '#a1887f', { s: 1 }); B(2, .5, .6, .5, -7.7, .5, 7.6, '#43a047', { g: ballG });
+sign('인테리어 공간', '가전과 어울리는 집', -10.5, 3.2, 5.6, 2, 3.6, '#6d4c41');
+// 주방가전 (뒤 오른쪽)
+['#d0d4d9', '#efe6d8', '#cfe3dc', '#d0d4d9', '#2f3238'].forEach((c, i) => { const z = .9 + i * 1.02; B(2, .75, 1.85, .95, HX - .42, 0, z, c, { s: 1 }); B(2, .01, 1.7, .02, HX - .8, .08, z, '#9aa0a6'); B(2, .03, .5, .04, HX - .82, 1, z - .2, '#9aa0a6'); });
+B(2, 4, .9, .65, 10.6, 0, HZ - .35, '#fafafa', { s: 1 }); B(2, 4.06, .05, .7, 10.6, .9, HZ - .35, '#3a3c42');
+B(2, .55, .32, .4, 9.2, .95, HZ - .38, '#2f3238'); B(2, .4, .2, .01, 9.15, 1.02, HZ - .58, '#5f6b77');
+B(2, .6, .02, .5, 10.6, .95, HZ - .38, '#111'); B(2, .5, .34, .42, 11.9, .95, HZ - .38, '#e8e3da');
+B(2, 2.6, .9, 1.1, 10.4, 0, 3.2, '#fafafa', { s: 1 }); B(2, 2.66, .05, 1.16, 10.4, .9, 3.2, '#cfc8bd'); C(2, .12, .2, 10, .95, 3.2, '#e60012'); C(2, .14, .16, 10.8, .95, 3.2, '#9aa0a6');
+sign('주방가전', '냉장고 · 오븐 · 식기세척기', 10.8, 3.2, 5, 2, 3.4);
+// 생활가전 (앞 오른쪽)
+for (let i = 0; i < 4; i++) { const x = 6 + i * 1.6; C(2, .2, .9, x, 0, -8.3, '#fafafa', { s: 1 }); C(2, .17, .02, x, .9, -8.3, '#cfd6dc'); }
+B(2, 4.2, .82, .9, 9.5, 0, -5, '#f0ede8', { s: 1 });
+for (let i = 0; i < 5; i++) { const x = 7.8 + i * .85; C(2, .02, 1, x, .82, -5, '#9aa0a6'); C(2, .07, .25, x, 1.75, -5, ['#e60012', '#4a90d9', '#8e24aa', '#1d1d24', '#43a047'][i]); }
+B(2, .3, 2.2, 5, HX - .2, 0, -5.5, '#ffffff', { s: 1 });
+for (let i = 0; i < 3; i++) { C(2, .16, .5, HX - .6, 0, -7.2 + i * 1.3, '#e8eaed'); B(2, .22, .1, .22, HX - .6, .5, -7.2 + i * 1.3, '#cfd6dc', { g: ballG }); }
+sign('생활가전', '청소기 · 공기청정기', 9.5, 3.2, -5.4, 2);
+// 2층 가운데 쉼터
+B(2, 2.2, .45, .6, 0, 0, -2, WOOD, { s: 1 }); B(2, 2.2, .45, .6, 0, 0, 1.4, WOOD, { s: 1 });
+
+/* ---------- 쿠폰 ---------- */
+const COUPONS = [
+  { id: 'phone', f: 1, x: -9.9, z: -7.6, name: '핸드폰' },
+  { id: 'tv', f: 1, x: -7.8, z: 3, name: 'TV' },
+  { id: 'wash', f: 1, x: 9.8, z: 6.6, name: '세탁기·건조기' },
+  { id: 'kitchen', f: 2, x: 12.3, z: 3.5, name: '주방가전' },
+  { id: 'wedding', f: 2, x: -9.4, z: -7.8, name: '웨딩 상담' }
+];
+const ticketTex = canvasTex(256, 140, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#ffe066'); gr.addColorStop(1, '#ffb300'); rr(g, 4, 4, w - 8, h - 8, 18); g.fillStyle = gr; g.fill(); g.setLineDash([8, 7]); g.lineWidth = 4; g.strokeStyle = '#a86b00'; g.strokeRect(18, 18, w - 36, h - 36); g.fillStyle = '#7a3e00'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 56px ${FONT}`; g.fillText('쿠폰', w / 2, h / 2 - 8); g.font = `800 22px ${FONT}`; g.fillText('HI-MART', w / 2, h / 2 + 34); });
+const ticketM = new T.MeshBasicMaterial({ map: ticketTex, side: T.DoubleSide });
+const beamM = new T.MeshBasicMaterial({ color: '#ffd54a', transparent: true, opacity: .28, blending: T.AdditiveBlending, depthWrite: false });
+const ringM = new T.MeshBasicMaterial({ color: '#ffc21a', transparent: true, opacity: .7, depthWrite: false });
+COUPONS.forEach(c => {
+  const g = new T.Group(); g.position.set(c.x, base(c.f), c.z); scene.add(g);
+  const tk = new T.Mesh(new T.PlaneGeometry(.95, .52), ticketM); tk.position.y = 1.35; g.add(tk);
+  const bm = new T.Mesh(new T.CylinderGeometry(.42, .42, 3.4, 20, 1, true), beamM); bm.position.y = 1.7; g.add(bm);
+  const rg = new T.Mesh(new T.RingGeometry(.5, .66, 32), ringM); rg.rotation.x = -PI / 2; rg.position.y = .02; g.add(rg);
+  c.g = g; c.tk = tk; c.got = save.got.includes(c.id); if (c.got) g.visible = false;
+});
+
+/* ---------- 손님 캐릭터 ---------- */
+const P = { x: 0, z: -4.6, y: 0, f: 1, yaw: 0, ph: 0, speed: 0 };
+const me = new T.Group(); scene.add(me);
+const legL = new T.Group(), legR = new T.Group();
+[legL, legR].forEach((l, i) => { const m = new T.Mesh(new T.CapsuleGeometry(.09, .45, 4, 10), M('#3b5b8c')); m.position.y = -.3; l.add(m); const s = new T.Mesh(boxG, M('#f5f5f5')); s.scale.set(.14, .09, .24); s.position.set(0, -.6, .04); l.add(s); l.position.set(i ? -.12 : .12, .68, 0); me.add(l); });
+const body = new T.Mesh(new T.CapsuleGeometry(.24, .42, 6, 14), M('#13a89e')); body.position.y = 1.05; me.add(body);
+const armL = new T.Group(), armR = new T.Group();
+[armL, armR].forEach((a, i) => { const m = new T.Mesh(new T.CapsuleGeometry(.07, .4, 4, 8), M('#13a89e')); m.position.y = -.25; a.add(m); const h = new T.Mesh(ballG, M('#f1c7a3')); h.scale.setScalar(.075); h.position.y = -.5; a.add(h); a.position.set(i ? -.32 : .32, 1.3, 0); me.add(a); });
+const head = new T.Mesh(ballG, M('#f1c7a3')); head.scale.setScalar(.22); head.position.y = 1.62; me.add(head);
+const hair = new T.Mesh(new T.SphereGeometry(1, 20, 14, 0, PI * 2, 0, PI * .55), M('#3a2a22')); hair.scale.setScalar(.235); hair.position.y = 1.64; hair.rotation.x = -.25; me.add(hair);
+const bag = new T.Mesh(boxG, M('#e60012')); bag.scale.set(.32, .36, .14); bag.position.set(0, 1.08, -.27); me.add(bag);
+const shadowTex = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 2, 32, 32, 30); gr.addColorStop(0, '#0006'); gr.addColorStop(1, '#0000'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+const shadow = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })); shadow.rotation.x = -PI / 2; scene.add(shadow);
+
+/* ---------- 입력 ---------- */
+const key = {}, inp = { x: 0, y: 0 };
+let cy = PI, cp = .32, dragT = 9, playing = false;
+addEventListener('keydown', e => { key[e.code] = 1; if (playing && e.code.startsWith('Arrow')) e.preventDefault(); });
+addEventListener('keyup', e => { key[e.code] = 0; });
+const joy = $('joy'), knob = joy.firstElementChild;
+let jp = null, jx = 0, jy = 0, jv = { x: 0, y: 0 }; const look = new Map();
+const cvs = $('c');
+cvs.addEventListener('pointerdown', e => {
+  if (!playing) return;
+  cvs.setPointerCapture(e.pointerId);
+  if (e.pointerType !== 'mouse' && e.clientX < innerWidth * .5 && jp === null) { jp = e.pointerId; jx = e.clientX; jy = e.clientY; jv = { x: 0, y: 0 }; joy.style.left = jx + 'px'; joy.style.top = jy + 'px'; knob.style.transform = ''; joy.hidden = false; }
+  else look.set(e.pointerId, { x: e.clientX, y: e.clientY });
+});
+cvs.addEventListener('pointermove', e => {
+  if (e.pointerId === jp) { let dx = e.clientX - jx, dy = e.clientY - jy; const d = Math.hypot(dx, dy), m = 50; if (d > m) { dx *= m / d; dy *= m / d; } jv = { x: dx / m, y: dy / m }; knob.style.transform = `translate(${dx}px,${dy}px)`; return; }
+  const l = look.get(e.pointerId); if (!l) return;
+  cy -= (e.clientX - l.x) * .0065; cp = clamp(cp + (e.clientY - l.y) * .004, .08, .75); l.x = e.clientX; l.y = e.clientY; dragT = 0;
+});
+const up = e => { if (e.pointerId === jp) { jp = null; jv = { x: 0, y: 0 }; joy.hidden = true; } look.delete(e.pointerId); };
+cvs.addEventListener('pointerup', up); cvs.addEventListener('pointercancel', up);
+
+/* ---------- 소리 ---------- */
+let AC = null;
+function beep(notes) { if (!AC) return; const t0 = AC.currentTime; notes.forEach(([f, t, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t0 + t); g.gain.exponentialRampToValueAtTime(.18, t0 + t + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + t + d); o.connect(g).connect(AC.destination); o.start(t0 + t); o.stop(t0 + t + d + .05); }); }
+
+/* ---------- HUD ---------- */
+let toastT = 0;
+function toast(a, b) { const e = $('toast'); e.innerHTML = '<div class="big"></div><p></p>'; e.children[0].textContent = a; e.children[1].textContent = b || ''; e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); e.hidden = false; toastT = 2.6; }
+function hud() { const n = COUPONS.filter(c => c.got).length; $('cnt').textContent = n; [...$('slots').children].forEach((s, i) => s.classList.toggle('on', i < n)); }
+const ZONES = [
+  [1, -14, -9, -6, -1.5, '핸드폰'], [1, 6, -9, 14, -1.5, '애플 제품'], [1, -14, 1, -5, 9, 'TV'], [1, 7, 1, 14, 9, '세탁기·건조기'], [1, -2.5, -1, 3.8, 2.4, '에어컨'], [1, -3, -9, 3, -5.5, '입구'],
+  [2, -14, -9, -5, -1.5, '웨딩 상담'], [2, -14, 1, -5, 9, '인테리어 공간'], [2, 8.5, 0, 14, 9, '주방가전'], [2, 4, -9, 14, -2, '생활가전']
+];
+const zoneAt = (f, x, z) => { if (f === 1.5) return '에스컬레이터'; const q = ZONES.find(a => a[0] === f && x > a[1] && x < a[3] && z > a[2] && z < a[4]); return q ? q[5] + ' 코너' : (f === 1 ? '1층 매장' : '2층 매장'); };
+const mc = $('map').getContext('2d');
+function drawMap() {
+  const W = 308, Hh = 198, s = W / 28, X = x => (x + HX) * s, Y = z => (HZ - z) * s, f = P.f === 1.5 ? (P.y > H / 2 ? 2 : 1) : P.f;
+  mc.clearRect(0, 0, W, Hh); mc.fillStyle = '#f3f1ed'; mc.fillRect(0, 0, W, Hh);
+  ZONES.filter(z => z[0] === f && z[5] !== '입구').forEach(z => { mc.fillStyle = '#e600121a'; mc.fillRect(X(z[1]), Y(z[4]), (z[3] - z[1]) * s, (z[4] - z[2]) * s); mc.fillStyle = '#9b1b22'; mc.font = `800 17px ${FONT}`; mc.textAlign = 'center'; mc.textBaseline = 'middle'; mc.fillText(z[5], X((z[1] + z[3]) / 2), Y((z[2] + z[4]) / 2)); });
+  mc.fillStyle = '#7d848c'; mc.fillRect(X(RX0), Y(RZ1), (RX1 - RX0) * s, (RZ1 - RZ0) * s);
+  if (f === 1) { mc.fillStyle = '#bfe3f7'; mc.fillRect(X(-3), Hh - 6, 6 * s, 6); }
+  COUPONS.forEach(c => { if (c.f !== f || c.got) return; mc.fillStyle = '#ffc21a'; mc.strokeStyle = '#a86b00'; mc.lineWidth = 3; mc.beginPath(); mc.arc(X(c.x), Y(c.z), 9, 0, 7); mc.fill(); mc.stroke(); });
+  mc.save(); mc.translate(X(P.x), Y(P.z)); mc.rotate(-P.yaw + PI); mc.fillStyle = '#13a89e'; mc.strokeStyle = '#fff'; mc.lineWidth = 3; mc.beginPath(); mc.moveTo(0, -12); mc.lineTo(9, 9); mc.lineTo(0, 4); mc.lineTo(-9, 9); mc.closePath(); mc.fill(); mc.stroke(); mc.restore();
+  $('floor').textContent = f + 'F';
+}
+function hintText() {
+  const left = COUPONS.filter(c => !c.got); if (!left.length) return '쿠폰 5장을 모두 모았어요!';
+  const f = P.f === 1.5 ? 0 : P.f, here = left.filter(c => c.f === f);
+  if (!here.length) return left[0].f === 2 ? '1층 쿠폰 완료! 뒤쪽 에스컬레이터로 2층에 올라가세요' : '남은 쿠폰은 1층에 있어요. 에스컬레이터로 내려가세요';
+  const n = here.reduce((a, c) => Math.hypot(c.x - P.x, c.z - P.z) < Math.hypot(a.x - P.x, a.z - P.z) ? c : a);
+  return `다음 쿠폰: ${n.f}층 ${n.name} 코너 (지도의 노란 점)`;
+}
+
+/* ---------- 이동·충돌 ---------- */
+const RAD = .32;
+function collide(f) {
+  P.x = clamp(P.x, -HX + RAD, HX - RAD); P.z = clamp(P.z, -HZ + RAD, HZ - RAD);
+  for (const b of solids[f]) {
+    const cx = clamp(P.x, b.x0, b.x1), cz = clamp(P.z, b.z0, b.z1), dx = P.x - cx, dz = P.z - cz, d2 = dx * dx + dz * dz;
+    if (d2 >= RAD * RAD) continue;
+    if (d2 > 1e-9) { const d = Math.sqrt(d2); P.x = cx + dx / d * RAD; P.z = cz + dz / d * RAD; }
+    else { const o = [P.x - b.x0, b.x1 - P.x, P.z - b.z0, b.z1 - P.z], m = Math.min(...o), i = o.indexOf(m); if (i === 0) P.x = b.x0 - RAD; else if (i === 1) P.x = b.x1 + RAD; else if (i === 2) P.z = b.z0 - RAD; else P.z = b.z1 + RAD; }
+  }
+}
+function step(dt) {
+  let ix = (key.KeyD || key.ArrowRight ? 1 : 0) - (key.KeyA || key.ArrowLeft ? 1 : 0) + jv.x;
+  let iy = (key.KeyS || key.ArrowDown ? 1 : 0) - (key.KeyW || key.ArrowUp ? 1 : 0) + jv.y;
+  const mag = Math.min(1, Math.hypot(ix, iy)); if (mag > .01) { const k = mag / Math.hypot(ix, iy); ix *= k; iy *= k; }
+  const fx = -Math.sin(cy), fz = -Math.cos(cy), rx = -fz, rz = fx;
+  const mx = fx * -iy + rx * ix, mz = fz * -iy + rz * ix;
+  const sp = (key.ShiftLeft || key.ShiftRight ? 5.6 : 3.8) * mag;
+  P.speed += (sp - P.speed) * Math.min(1, dt * 10);
+  if (mag > .05) {
+    const want = Math.atan2(mx, mz); P.yaw += angDiff(want, P.yaw) * Math.min(1, dt * 12);
+    const len = Math.hypot(mx, mz) || 1; P.x += mx / len * P.speed * dt; P.z += mz / len * P.speed * dt;
+    if (dragT > 1 && iy < -.3) cy += angDiff(P.yaw + PI, cy) * Math.min(1, dt * 1.6);
+  }
+  // 층 이동
+  if (P.f !== 1.5 && inRamp(P.x, P.z)) P.f = 1.5;
+  if (P.f === 1.5) {
+    P.z = clamp(P.z, RZ0 + RAD, RZ1 - RAD);
+    if (P.x <= RX0) { P.f = 1; toast('1층', '핸드폰 · 애플 · TV · 세탁기 · 에어컨'); }
+    else if (P.x >= RX1) { P.f = 2; toast('2층', '주방가전 · 생활가전 · 웨딩 상담 · 인테리어'); }
+  }
+  if (P.f !== 1.5) collide(P.f);
+  const ty = P.f === 1 ? 0 : P.f === 2 ? H : clamp((P.x - RX0) / (RX1 - RX0), 0, 1) * H;
+  P.y += (ty - P.y) * Math.min(1, dt * 18);
+  // 쿠폰
+  COUPONS.forEach(c => {
+    if (c.got) return; const t = performance.now() / 1000;
+    c.tk.rotation.y = t * 2.2; c.tk.position.y = 1.35 + Math.sin(t * 2.6 + c.x) * .12;
+    if (Math.abs(P.y - base(c.f)) < 1 && Math.hypot(P.x - c.x, P.z - c.z) < 1.05) grab(c);
+  });
+}
+function grab(c) {
+  c.got = true; c.g.visible = false; save.got = COUPONS.filter(q => q.got).map(q => q.id); store(); hud();
+  const n = save.got.length; beep([[784, 0, .12], [1046, .1, .12], [1318, .2, .25]]);
+  if (navigator.vibrate) navigator.vibrate(40);
+  toast(`🎟️ 쿠폰 ${n}/5`, `${c.f}층 ${c.name} 코너 쿠폰을 찾았어요!`);
+  if (n === 5) setTimeout(finish, 1300);
+}
+
+/* ---------- 할인쿠폰 이미지 ---------- */
+function makeCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(8); crypto.getRandomValues(r); const s = [...r].map(v => A[v % A.length]).join(''); return 'HJ-' + s.slice(0, 4) + '-' + s.slice(4); }
+function couponImage() {
+  const cv = document.createElement('canvas'), W = 1080, Hh = 1500; cv.width = W; cv.height = Hh; const g = cv.getContext('2d');
+  g.fillStyle = '#f4f1ec'; g.fillRect(0, 0, W, Hh);
+  rr(g, 60, 60, W - 120, Hh - 120, 48); g.fillStyle = '#fff'; g.fill();
+  g.save(); rr(g, 60, 60, W - 120, Hh - 120, 48); g.clip(); g.fillStyle = '#e60012'; g.fillRect(60, 60, W - 120, 330); g.restore();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+  g.font = `800 50px ${FONT}`; g.fillText(STORE, W / 2, 150);
+  g.font = `600 36px ${FONT}`; g.fillStyle = '#ffffffd9'; g.fillText('매장 쿠폰 찾기 완료 쿠폰', W / 2, 220);
+  g.fillStyle = '#ffc21a'; rr(g, W / 2 - 150, 268, 300, 70, 35); g.fill(); g.fillStyle = '#5a2d00'; g.font = `900 34px ${FONT}`; g.fillText('1인 1회 사용', W / 2, 305);
+  g.fillStyle = '#1d1d24'; g.font = `900 170px ${FONT}`; const w1 = g.measureText('50,000').width; g.font = `900 100px ${FONT}`; const w2 = g.measureText('원').width, x0 = W / 2 - (w1 + 16 + w2) / 2; g.textAlign = 'left'; g.font = `900 170px ${FONT}`; g.fillText('50,000', x0, 560); g.font = `900 100px ${FONT}`; g.fillText('원', x0 + w1 + 16, 585); g.textAlign = 'center';
+  g.font = `800 70px ${FONT}`; g.fillStyle = '#e60012'; g.fillText('할인쿠폰', W / 2, 700);
+  // 모은 쿠폰 도장
+  COUPONS.forEach((c, i) => { const x = 210 + i * 165, y = 840; g.fillStyle = '#ffc21a'; g.beginPath(); g.arc(x, y, 62, 0, 7); g.fill(); g.lineWidth = 5; g.strokeStyle = '#a86b00'; g.stroke(); g.fillStyle = '#5a2d00'; g.font = `900 28px ${FONT}`; g.fillText(c.f + 'F', x, y - 16); g.font = `800 ${c.name.length > 4 ? 19 : 24}px ${FONT}`; g.fillText(c.name, x, y + 20, 110); });
+  // 절취선
+  g.setLineDash([22, 16]); g.lineWidth = 5; g.strokeStyle = '#d6d0c6'; g.beginPath(); g.moveTo(110, 975); g.lineTo(W - 110, 975); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#f4f1ec'; g.beginPath(); g.arc(60, 975, 40, 0, 7); g.arc(W - 60, 975, 40, 0, 7); g.fill();
+  g.fillStyle = '#777'; g.font = `700 34px ${FONT}`; g.fillText('쿠폰 번호', W / 2, 1045);
+  g.fillStyle = '#1d1d24'; g.font = `900 78px ui-monospace,Menlo,Consolas,monospace`; g.fillText(save.code, W / 2, 1125);
+  g.fillStyle = '#777'; g.font = `600 32px ${FONT}`; g.fillText('발급일 ' + save.date, W / 2, 1195);
+  g.textAlign = 'left'; g.fillStyle = '#555'; g.font = `500 30px ${FONT}`;
+  ['· 1인 1회만 사용할 수 있으며 중복 사용은 안 됩니다.', '· 매장 직원에게 이 쿠폰 화면을 보여 주세요.', '· 사용 기간·대상 품목·사용 조건은 매장에서 안내해 드립니다.'].forEach((t, i) => g.fillText(t, 130, 1275 + i * 52, W - 260));
+  return cv.toDataURL('image/png');
+}
+function finish() {
+  if (!save.code) { save.code = makeCode(); const d = new Date(); save.date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; store(); beep([[523, 0, .15], [659, .15, .15], [784, .3, .15], [1046, .45, .5]]); }
+  showCoupon();
+}
+function showCoupon() { $('couponImg').src = couponImage(); $('done').hidden = false; playing = false; jp = null; jv = { x: 0, y: 0 }; joy.hidden = true; }
+$('saveBtn').onclick = () => { const a = document.createElement('a'); a.href = $('couponImg').src; a.download = '하이마트효자점_5만원_할인쿠폰.png'; document.body.append(a); a.click(); a.remove(); };
+$('closeBtn').onclick = () => { $('done').hidden = true; if (!$('hud').hidden) playing = true; else $('title').hidden = false; };
+$('myBtn').onclick = () => { $('title').hidden = true; showCoupon(); };
+
+/* ---------- 시작 ---------- */
+function start() {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) {}
+  $('title').hidden = true; $('hud').hidden = false; playing = true; hud();
+  toast('1층 입장!', '빛나는 쿠폰 5장을 찾아보세요');
+  if (save.got.length === 5) setTimeout(finish, 600);
+}
+$('startBtn').onclick = start;
+if (save.code) { $('myBtn').hidden = false; $('startBtn').textContent = '매장 다시 둘러보기'; }
+
+/* ---------- 루프 ---------- */
+let last = performance.now(), hintT = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; dragT += dt;
+  if (playing) step(dt);
+  // 캐릭터
+  me.position.set(P.x, P.y, P.z); me.rotation.y = P.yaw;
+  const sw = P.speed > .2 ? Math.sin(P.ph += dt * P.speed * 2.6) * Math.min(1, P.speed / 3) : 0;
+  legL.rotation.x = sw * .7; legR.rotation.x = -sw * .7; armL.rotation.x = -sw * .6; armR.rotation.x = sw * .6; body.position.y = 1.05 + Math.abs(sw) * .03;
+  shadow.position.set(P.x, P.y + .015, P.z); shadow.scale.setScalar(.9);
+  // 카메라
+  SIGNS.forEach(s => { s.material.opacity = clamp((s.position.distanceTo(cam.position) - 2.2) / 2.2, 0, 1); });
+  const dist = cam.aspect < .8 ? 5.6 : 5, ty = P.y + 1.35;
+  let cx = P.x + Math.sin(cy) * Math.cos(cp) * dist, cz = P.z + Math.cos(cy) * Math.cos(cp) * dist, cyy = ty + Math.sin(cp) * dist;
+  cx = clamp(cx, -HX + .3, HX - .3); cz = clamp(cz, -HZ + .3, HZ - .3);
+  const onTop = P.y > H * .6, ceil = onTop ? 2 * H - .3 : H - .45, floorY = onTop ? H + .4 : .4;
+  cyy = clamp(cyy, floorY, ceil);
+  cam.position.set(cx, cyy, cz); cam.lookAt(P.x, ty, P.z);
+  if (!$('hud').hidden) { drawMap(); if ((hintT -= dt) < 0) { hintT = .4; $('hint').textContent = hintText(); $('zone').textContent = zoneAt(P.f, P.x, P.z); } }
+  if (toastT > 0 && (toastT -= dt) <= 0) $('toast').hidden = true;
+  R.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+// 첫 화면: 매장을 천천히 둘러보는 장면
+requestAnimationFrame(frame);
+if (location.hostname === 'localhost') window.__game = { P, COUPONS, save, setPos: (x, z, f, y) => { P.x = x; P.z = z; P.f = f; P.y = y ?? base(f); }, setCam: (a, b) => { cy = a; cp = b; } };
+})();
+</script>
+</body>
+</html>
