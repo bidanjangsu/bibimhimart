@@ -823,6 +823,69 @@
   @keyframes fab-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
   @media (prefers-reduced-motion: reduce) { .coupon-fab { animation: none; } }
   @media (min-width: 860px) { .coupon-fab { right: 24px; bottom: 24px; width: 92px; height: 92px; } .coupon-fab b { font-size: 13px; } }
+
+  /* 삼세페 VS 엘라쇼 */
+  .vs-wrap { --ss:#1428a0; --lg:#a50034; display:flex; flex-direction:column; }
+  .vs-head { display:grid; grid-template-columns:1fr 1fr; position:relative; border-radius:22px; overflow:hidden; }
+  .vs-brand { color:#fff; padding:22px 14px 20px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px; }
+  .vs-brand small { font-size:13px; font-weight:800; opacity:.85; }
+  .vs-brand strong { font-size:clamp(16px,4.6vw,24px); font-weight:900; letter-spacing:-0.03em; line-height:1.2; }
+  .vs-brand em { font-style:normal; margin-top:6px; font-size:12px; font-weight:800; background:rgba(255,255,255,.18); padding:3px 10px; border-radius:99px; }
+  .vs-ss { background:var(--ss); padding-right:30px; }
+  .vs-lg { background:var(--lg); padding-left:30px; }
+  .vs-badge { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%; background:#fff; color:var(--ink); display:grid; place-items:center; font-size:20px; font-weight:900; font-style:italic; letter-spacing:-0.04em; box-shadow:0 6px 18px rgba(0,0,0,.25); border:3px solid #fee500; }
+  .vs-tier, .vs-extra { margin-top:14px; background:#fff; border:1.5px solid var(--line); border-radius:20px; padding:14px; }
+  .vs-plus { align-self:center; margin:6px 0 -8px; width:30px; height:30px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; font-weight:900; font-size:18px; position:relative; z-index:1; }
+  .vs-step { text-align:center; font-weight:900; font-size:16px; letter-spacing:-0.02em; margin-bottom:12px; display:flex; justify-content:center; align-items:center; gap:8px; }
+  .vs-step span { font-size:11px; font-weight:900; background:var(--ink); color:#fff; padding:3px 9px; border-radius:99px; letter-spacing:.04em; }
+  .vs-step .new { font-style:normal; font-size:11px; background:var(--red); color:#fff; padding:2px 7px; border-radius:6px; }
+  .vs-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .vs-cell { border-radius:14px; padding:12px 12px 13px; border-top:5px solid; display:flex; flex-direction:column; gap:5px; }
+  .vs-cell.ss { border-color:var(--ss); background:#f1f4ff; }
+  .vs-cell.lg { border-color:var(--lg); background:#fff1f6; }
+  .vs-cell p { margin:0; font-size:12.5px; font-weight:700; color:#4b5563; line-height:1.4; }
+  .vs-cell .kw { color:var(--red); font-size:clamp(19px,5.4vw,28px); font-weight:900; line-height:1.15; letter-spacing:-0.03em; }
+  .vs-cell .kw.sm { font-size:clamp(16px,4.4vw,22px); }
+  .vs-cell i { font-style:normal; font-size:12px; color:var(--muted); line-height:1.4; }
+  .vs-cell i.soon { align-self:flex-start; background:#fff4c2; color:#92400e; font-weight:800; padding:2px 8px; border-radius:6px; }
+  .vs-table { margin-top:14px; background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:4px 14px; }
+  .vs-table summary { cursor:pointer; font-weight:800; font-size:14px; padding:12px 0; }
+  .vs-table[open] { padding-bottom:14px; }
+  .vs-table table { width:100%; border-collapse:collapse; font-size:13px; align-self:start; }
+  .vs-table th { text-align:left; font-size:12px; color:#fff; background:var(--ss); padding:7px 8px; }
+  .vs-table th:last-child, .vs-table td:last-child { text-align:right; }
+  .vs-table table.lg th { background:var(--lg); }
+  .vs-table td { padding:7px 8px; border-bottom:1px solid var(--line); }
+  .vs-table td b { color:var(--red); }
+  @media (min-width:760px) {
+    .vs-tier, .vs-extra { padding:18px 22px; }
+    .vs-row { gap:16px; }
+    .vs-cell { padding:16px 18px; }
+    .vs-cell p { font-size:14px; }
+    .vs-cell i { font-size:13px; }
+    .vs-badge { width:72px; height:72px; font-size:26px; }
+  }
+
+  /* 접수 완료 팝업 */
+  .done-pop { position:fixed; inset:0; z-index:200; background:rgba(17,24,39,.6); display:grid; place-items:center; padding:20px; }
+  .done-pop[hidden] { display:none; }
+  .done-card { background:#fff; border-radius:24px; width:100%; max-width:400px; padding:26px 22px 22px; text-align:center; position:relative; box-shadow:0 20px 50px rgba(0,0,0,.3); animation:popIn .25s ease-out; }
+  @keyframes popIn { from { transform:scale(.92); opacity:0; } to { transform:none; opacity:1; } }
+  .done-card .ok { width:58px; height:58px; margin:0 auto 10px; border-radius:50%; background:var(--red); color:#fff; display:grid; place-items:center; font-size:30px; font-weight:900; }
+  .done-card h3 { margin:0; font-size:21px; font-weight:900; letter-spacing:-0.03em; }
+  .done-card > p { margin:8px 0 0; font-size:14px; color:var(--muted); }
+  .done-store { margin:16px 0 0; background:var(--bg-soft); border:1px solid var(--line); border-radius:16px; padding:14px 16px; text-align:left; display:grid; gap:7px; font-size:14px; }
+  .done-store div { display:flex; gap:10px; }
+  .done-store dt { flex:0 0 46px; color:var(--muted); font-weight:700; }
+  .done-store dd { margin:0; font-weight:800; }
+  .done-btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .done-btns .btn { justify-content:center; padding:12px 8px; font-size:14px; }
+  .done-coupon { margin-top:10px; display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px; background:linear-gradient(135deg,#ffd84d,#ffb800); color:#3b2300; text-align:left; font-weight:900; }
+  .done-coupon .ico { width:44px; height:44px; flex:0 0 44px; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:24px; }
+  .done-coupon small { display:block; font-size:12px; font-weight:700; opacity:.8; }
+  .done-coupon .go { margin-left:auto; font-size:20px; }
+  .done-x { position:absolute; top:10px; right:12px; width:34px; height:34px; border:0; background:none; font-size:22px; color:var(--muted); }
+  .done-close { margin-top:12px; width:100%; border:0; background:none; color:var(--muted); font-weight:700; font-size:14px; padding:8px; }
 </style>
 </head>
 <body>
@@ -881,31 +944,61 @@
   <div class="container">
     <div class="sec-head">
       <span class="sec-kicker">2027 새해 첫 빅세일</span>
-      <h2 class="sec-title">삼성 · LG 새해 행사<br>효자점에서 함께</h2>
-      <p class="sec-sub">삼성전자 세일 페스타와 LG전자 라이프 쇼핑대축제를 효자점에서 함께 상담해 드립니다.</p>
+      <h2 class="sec-title">삼세페 VS 엘라쇼<br>효자점에서 한 번에 비교</h2>
+      <p class="sec-sub">삼성전자 세일 페스타와 LG전자 라이프 쇼핑대축제, 혜택이 3단계로 쌓여요.</p>
     </div>
 
-    <div class="brand-grid">
-      <article class="brand-card">
-        <h3>삼성전자 세일 페스타</h3>
-        <p>새해 첫 빅세일. 삼성 인기 가전을 효자점에서 직접 보고 상담받으세요.</p>
-        <div class="feat-pills">
-          <span class="feat-pill">삼세페</span>
-          <span class="feat-pill">2027년 1월</span>
-        </div>
-      </article>
+    <div class="vs-wrap">
+      <div class="vs-head">
+        <div class="vs-brand vs-ss"><small>삼성전자</small><strong>세일 페스타</strong><em>삼세페</em></div>
+        <div class="vs-badge" aria-hidden="true">VS</div>
+        <div class="vs-brand vs-lg"><small>LG전자</small><strong>라이프 쇼핑대축제</strong><em>엘라쇼</em></div>
+      </div>
 
-      <article class="brand-card">
-        <h3>LG전자 라이프 쇼핑대축제</h3>
-        <p>LG 라이프 쇼핑대축제와 함께 하이마트 매장 혜택까지 효자점에서 챙기세요.</p>
-        <div class="feat-pills">
-          <span class="feat-pill">엘라쇼</span>
-          <span class="feat-pill">하이마트 추가 혜택</span>
+      <div class="vs-tier">
+        <div class="vs-step"><span>STEP 1</span>기본 다품목</div>
+        <div class="vs-row">
+          <div class="vs-cell ss"><p>스마트패키지 2품목 이상</p><b class="kw">최대 540만<br>L.POINT</b><i>최대 20개 품목</i></div>
+          <div class="vs-cell lg"><p>기본 다품목 2품목 이상</p><b class="kw">최대 600만<br>캐시백</b><i>최대 24개 품목 · 사운드바 포함</i></div>
         </div>
-      </article>
+      </div>
+      <div class="vs-plus" aria-hidden="true">+</div>
+      <div class="vs-tier">
+        <div class="vs-step"><span>STEP 2</span>더블 할인</div>
+        <div class="vs-row">
+          <div class="vs-cell ss"><p>2품목 이상 품목당 즉시할인</p><b class="kw">최대 79만<br>즉시할인</b><i>품목당 최대 10만</i></div>
+          <div class="vs-cell lg"><p>2품목 이상 품목당 즉시할인</p><b class="kw">품목당<br>즉시할인</b><i class="soon">최대 금액 곧 공개</i></div>
+        </div>
+      </div>
+      <div class="vs-plus" aria-hidden="true">+</div>
+      <div class="vs-tier">
+        <div class="vs-step"><span>STEP 3</span>트리플 할인 <em class="new">NEW</em></div>
+        <div class="vs-row">
+          <div class="vs-cell ss"><p>세일 페스타 다품목 2품목 이상</p><b class="kw">품목당<br>최대 20만</b><i>TV·냉장고·김치냉장고·에어컨·세탁건조기·의류관리기</i></div>
+          <div class="vs-cell lg"><p>냉장고 포함 2품목 이상</p><b class="kw">품목당<br>즉시할인</b><i class="soon">최대 금액 곧 공개</i></div>
+        </div>
+      </div>
+
+      <div class="vs-extra">
+        <div class="vs-step"><span>EXTRA</span>추가 혜택</div>
+        <div class="vs-row">
+          <div class="vs-cell ss"><b class="kw sm">도어버스터 특가</b><i>시스템에어컨 특가 · 자급제 스마트폰 7종 패키지 포함 (1/1~2/15)</i></div>
+          <div class="vs-cell lg"><b class="kw sm">도어버스터 특가</b><i>특가 모델 매장 문의</i></div>
+        </div>
+      </div>
+
+      <details class="vs-table">
+        <summary>STEP 1 다품목 구간별 혜택 보기</summary>
+        <div class="vs-row">
+          <table><thead><tr><th>삼성 품목 수</th><th>L.POINT</th></tr></thead><tbody>
+            <tr><td>5개</td><td>70만</td></tr><tr><td>8개</td><td>170만</td></tr><tr><td>11개</td><td>270만</td></tr><tr><td>20개</td><td><b>540만</b></td></tr></tbody></table>
+          <table class="lg"><thead><tr><th>LG 품목 수</th><th>캐시백</th></tr></thead><tbody>
+            <tr><td>3개</td><td>30만</td></tr><tr><td>6개</td><td>90만</td></tr><tr><td>9개</td><td>180만</td></tr><tr><td>12개</td><td>300만</td></tr><tr><td>24개</td><td><b>600만</b></td></tr></tbody></table>
+        </div>
+      </details>
     </div>
 
-    <p class="fine-print" style="margin-top:16px;">대상 모델과 조건은 매장에서 확인해 주세요. 행사 내용과 일정은 브랜드 사정에 따라 바뀔 수 있습니다.</p>
+    <p class="fine-print" style="margin-top:16px;">혜택은 대상 모델과 구매 조건에 따라 달라요. L.POINT·캐시백 지급 조건과 일정은 매장에서 확인해 주세요. 행사 내용은 브랜드 사정에 따라 바뀔 수 있습니다.</p>
 
     <div class="hero-actions" style="margin-top:18px;">
       <a href="#book" class="btn btn-red" onclick="selectEvent('삼성·LG 새해 행사')">삼성 · LG 견적받기</a>
@@ -1120,6 +1213,26 @@
   </div>
 </footer>
 
+
+<div class="done-pop" id="donePop" hidden role="dialog" aria-modal="true" aria-labelledby="donePopTitle">
+  <div class="done-card">
+    <button type="button" class="done-x" aria-label="닫기" onclick="closeDonePop()">×</button>
+    <div class="ok">✓</div>
+    <h3 id="donePopTitle">상담 예약이 완료되었습니다</h3>
+    <p>담당 매니저가 확인 후 순서대로 연락드릴게요.</p>
+    <dl class="done-store">
+      <div><dt>매장</dt><dd>롯데하이마트 효자점</dd></div>
+      <div><dt>전화</dt><dd><a href="tel:063-226-9909">063-226-9909</a></dd></div>
+      <div><dt>주소</dt><dd>전북 전주시 완산구 백제대로 106</dd></div>
+    </dl>
+    <div class="done-btns">
+      <a class="btn" style="background:var(--green); color:#fff;" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%ED%9A%A8%EC%9E%90%EC%A0%90" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="btn btn-outline" href="tel:063-226-9909">전화 걸기</a>
+    </div>
+    <a class="done-coupon" href="/hyoja/coupon/"><span class="ico">🎟️</span><span>게임하고 쿠폰 받기<small>매장 속 쿠폰 5장 모으면 5만원 할인쿠폰</small></span><span class="go">›</span></a>
+    <button type="button" class="done-close" onclick="closeDonePop()">닫기</button>
+  </div>
+</div>
 <a href="/hyoja/coupon/" class="coupon-fab" aria-label="매장 쿠폰 찾기 게임 하고 5만원 할인쿠폰 받기">
   <i>5만원</i>
   <span>
@@ -1244,6 +1357,9 @@
     document.getElementById("book").scrollIntoView({ behavior: "smooth" });
   };
 
+  window.closeDonePop = function() { document.getElementById("donePop").hidden = true; };
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDonePop(); });
+  document.getElementById("donePop").addEventListener("click", e => { if (e.target.id === "donePop") closeDonePop(); });
   window.resetForm = function() {
     document.getElementById("quoteForm").style.display = "block";
     document.getElementById("doneBox").style.display = "none";
@@ -1304,6 +1420,7 @@
       if (!res.ok) throw new Error(res.status);
       document.getElementById("quoteForm").style.display = "none";
       document.getElementById("doneBox").style.display = "block";
+      document.getElementById("donePop").hidden = false;
     } catch (ex) {
       err.style.display = "block";
     }
