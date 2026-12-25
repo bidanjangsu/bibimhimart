@@ -252,6 +252,9 @@
     margin: 0 auto;
   }
   .hero-poster-wrap video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; object-fit: cover; }
+  .hero-play { position:absolute; left:0; right:0; top:0; aspect-ratio:16/9; width:100%; border:0; background:rgba(0,0,0,.25); display:grid; place-items:center; cursor:pointer; }
+  .hero-play[hidden] { display:none; }
+  .hero-play span { width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,.92); color:var(--red); display:grid; place-items:center; font-size:26px; padding-left:5px; box-shadow:0 6px 18px rgba(0,0,0,.3); }
   .hero-poster-wrap img {
     width: 100%;
     height: auto;
@@ -924,7 +927,8 @@
       </p>
     </div>
     <div class="hero-poster-wrap">
-      <video src="/hyoja/img/hero-ad.mp4" poster="/hyoja/img/hero-ad.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="새해 하이마트 행사 영상: 삼성전자 세일 페스타, LG전자 라이프 쇼핑대축제"></video>
+      <video src="/hyoja/img/hero-ad.mp4" poster="/hyoja/img/hero-ad.jpg" width="960" height="540" autoplay muted loop playsinline preload="auto" aria-label="새해 하이마트 행사 영상: 삼성전자 세일 페스타, LG전자 라이프 쇼핑대축제"></video>
+      <button type="button" class="hero-play" id="heroPlay" hidden aria-label="영상 재생"><span>▶</span></button>
       <div class="hero-poster-badge">
         <span>효자점 · 전주 백제대로</span>
         <span>사전 상담 중</span>
@@ -1198,6 +1202,22 @@
   <a href="tel:063-226-9909" class="float-btn" style="background:#111827; color:#fff;">전화</a>
 </div>
 
+<script>
+  // 첫 화면 영상: 자동 재생이 막힌 기기(저전력 모드, 데이터 절약, 일부 앱 내 브라우저)는 누르면 재생
+  (function () {
+    var v = document.querySelector('.hero-poster-wrap video'), btn = document.getElementById('heroPlay');
+    if (!v || !btn) return;
+    v.muted = true; v.defaultMuted = true; v.setAttribute('webkit-playsinline', '');
+    var tryPlay = function () { var p = v.play(); if (p && p.then) p.then(function () { btn.hidden = true; }, function () { btn.hidden = false; }); };
+    btn.addEventListener('click', tryPlay);
+    v.addEventListener('click', function () { if (v.paused) tryPlay(); });
+    v.addEventListener('playing', function () { btn.hidden = true; });
+    var once = function () { if (v.paused) tryPlay(); document.removeEventListener('touchstart', once); };
+    document.addEventListener('touchstart', once, { passive: true });
+    tryPlay();
+    setTimeout(function () { if (v.paused) btn.hidden = false; }, 1500);
+  })();
+</script>
 <script>
   const CARE_ITEMS = [
     { id: "c1", title: "인터넷 · IPTV", desc: "가전과 함께 인터넷·IPTV 가입도 묶어서 상담해 드립니다." },
