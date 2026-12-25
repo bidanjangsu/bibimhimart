@@ -321,6 +321,110 @@ sign('생활가전', '청소기 · 공기청정기', 9.5, 3.2, -5.4, 2);
 // 2층 가운데 쉼터
 B(2, 2.2, .45, .6, 0, 0, -2, WOOD, { s: 1 }); B(2, 2.2, .45, .6, 0, 0, 1.4, WOOD, { s: 1 });
 
+/* ---------- 매대·상품 더 채우기 (같은 색끼리 묶어서 가볍게 그리기) ---------- */
+const IB = {}, IC = {};
+const ib = (f, w, h, d, x, y, z, c, ry = 0) => (IB[c] || (IB[c] = [])).push([w, h, d, x, base(f) + y + h / 2, z, ry]);
+const ic = (f, r, h, x, y, z, c) => (IC[c] || (IC[c] = [])).push([r * 2, h, r * 2, x, base(f) + y + h / 2, z, 0]);
+let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+const pickc = a => a[Math.floor(rnd() * a.length)];
+const BOXC = ['#ffffff', '#e60012', '#1d1d24', '#4a90d9', '#f2a900', '#8a9099', '#43a047', '#d8b98e'];
+const ACC = ['#1d1d24', '#ffffff', '#e60012', '#4a90d9', '#f48fb1', '#8a9099'];
+const APL = ['#e8e8ea', '#d9dbde', '#1d1d24', '#f4f4f2', '#b9c3cf'];
+const BOOK = ['#6d4c41', '#a1887f', '#e8dfd3', '#455a64', '#c62828', '#f4f4f2'];
+// 곤돌라 매대: len 길이, alongZ면 z 방향으로 길게, sides 상품 놓는 면(-1/1)
+function gondola(f, x, z, len, alongZ, colors = BOXC, sides = [-1, 1], h = 1.6, deep = .6) {
+  const w = alongZ ? deep : len, d = alongZ ? len : deep;
+  B(f, w, .12, d, x, 0, z, '#3a3c42', { s: 1 });
+  ib(f, alongZ ? .05 : len, h, alongZ ? len : .05, x, 0, z, '#f4f4f2');
+  ib(f, alongZ ? .07 : len + .04, .22, alongZ ? len + .04 : .07, x, h, z, '#e60012');
+  if (sides.length === 1) { let t = -len / 2 + .2; while (t < len / 2 - .3) { const bw = .4 + rnd() * .25, bh = .3 + rnd() * .35; if (alongZ) ib(f, deep * .8, bh, bw, x, h + .22, z + t + bw / 2, '#c9a27a'); else ib(f, bw, bh, deep * .8, x + t + bw / 2, h + .22, z, '#c9a27a'); t += bw + .08; } }
+  for (let k = 0; k < 4; k++) {
+    const y = .12 + k * (h - .12) / 4; if (k) ib(f, w, .035, d, x, y, z, '#e9e6e1');
+    for (const s of sides) {
+      let t = -len / 2 + .08;
+      while (t < len / 2 - .2) {
+        const pw = .14 + rnd() * .2, ph = .12 + rnd() * ((h - .12) / 4 - .2), pd = deep / 2 - .1, c = pickc(colors), off = s * deep / 4;
+        if (alongZ) ib(f, pd, ph, pw, x + off, y + .035, z + t + pw / 2, c); else ib(f, pw, ph, pd, x + t + pw / 2, y + .035, z + off, c);
+        t += pw + .04;
+      }
+      if (k) { if (alongZ) ib(f, .015, .05, len, x + s * deep / 2, y - .02, z, '#ffd21a'); else ib(f, len, .05, .015, x, y - .02, z + s * deep / 2, '#ffd21a'); }
+    }
+  }
+}
+// 행사 매대: 낮은 테이블 + 상자 쌓기
+function promo(f, x, z, label) {
+  B(f, 1.9, .75, .9, x, 0, z, '#e60012', { s: 1 }); ib(f, 1.96, .04, .96, x, .75, z, '#ffffff');
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const hh = .22 + rnd() * .2; ib(f, .36, hh, .32, x - .7 + i * .47, .79, z - .2 + j * .4, pickc(['#ffffff', '#f4f4f2', '#d8b98e', '#1d1d24'])); ib(f, .37, .04, .33, x - .7 + i * .47, .79 + hh * .6, z - .2 + j * .4, '#e60012'); }
+  if (label) panel(label, 1.6, .32, x, .38, z - .46, PI, f, '#ffd21a', '#1d1d24');
+}
+function fridgeI(f, x, z, ry, c) { ib(f, .8, 1.85, .75, x, 0, z, c, ry); const fx = Math.sin(ry) * .38, fz = Math.cos(ry) * .38; ib(f, .02, 1.7, .02, x + fx, .08, z + fz, '#9aa0a6', ry); ib(f, .04, .5, .04, x + fx * 1.04 - Math.cos(ry) * .12, 1, z + fz * 1.04 + Math.sin(ry) * .12, '#9aa0a6', ry); }
+function washerI(f, x, z, ry, y = 0, c = WHITE) { ib(f, .68, .85, .7, x, y, z, c, ry); const fx = Math.sin(ry) * .36, fz = Math.cos(ry) * .36; ib(f, .4, .4, .03, x + fx, y + .2, z + fz, '#3b4652', ry); ib(f, .6, .07, .02, x + fx, y + .74, z + fz, '#d5d8dc', ry); }
+function standAC(f, x, z, ry = PI) { ib(f, .44, 1.8, .34, x, 0, z, WHITE, ry); ib(f, .03, 1.1, .01, x + Math.sin(ry) * .175, .45, z + Math.cos(ry) * .175, '#7fc8f8', ry); }
+
+// ===== 1층 =====
+phoneTable(-11.5, -3.1);
+gondola(1, -12.2, -8.62, 3, false, ACC, [1], 1.6, .5);            // 액세서리 벽 매대
+gondola(1, -5.3, -5.3, 3.4, true, ACC);                            // 핸드폰 ↔ 입구 사이 매대
+gondola(1, -13.7, -.25, 2.2, true, BOXC, [1], 1.6, .45);           // 1층 왼쪽 벽 소형가전
+appleTable(9.6, -1.0);
+gondola(1, 10, -8.62, 4, false, APL, [1], 1.6, .5);                // 애플 액세서리 벽 매대
+gondola(1, 13.7, -.25, 2.2, true, APL, [-1], 1.6, .45);
+promo(1, -3.4, -3.4, '행사 상품'); promo(1, 3.4, -3.0, '행사 상품');
+// TV 코너 보강
+B(1, 2.4, .5, .6, -10, 0, 6.9, DARK, { s: 1 });
+screen(1, 1.7, 1, -10.4, 1.05, 6.9, -PI / 2 + .25, '#ad1457', '#ffab91'); screen(1, 1.7, 1, -9.6, 1.05, 6.9, PI / 2 + .25, '#283593', '#9fa8da');
+screen(1, 2.4, 1.38, -6.9, 1.9, HZ - .08, PI, '#0d47a1', '#ffe082');
+for (let i = 0; i < 4; i++) { ib(1, .9, .08, .1, -12.2 + i * .01, .55 + i * .1, 2.62, '#18181c'); }
+// 세탁기 코너 보강
+B(1, 2.4, .12, 1.2, 10.6, 0, 5.1, '#e9e6e1', { s: 1 }); washerI(1, 10.1, 5.1, 0, .12, '#8a9099'); washerI(1, 11.1, 5.1, 0, .12, '#c9b8a6');
+for (let i = 0; i < 3; i++) { washerI(1, HX - .45, 5.45 + i * .95, -PI / 2, 0, i % 2 ? WHITE : '#8a9099'); washerI(1, HX - .45, 5.45 + i * .95, -PI / 2, .87, '#5f6670'); }
+solid(1, HX - .85, 5, HX, 8.2);
+// 에어컨 코너 보강
+for (const [px, n] of [[-4.5, 0], [5.2, 1]]) { B(1, 2.2, .1, 1.4, px, 0, .6, '#e9e6e1', { s: 1 }); standAC(1, px - .5, .6 + .0, PI); standAC(1, px + .5, .6, PI); B(1, 2.2, 2.3, .12, px, 0, 1.45, '#ffffff', { s: 1 }); ib(1, .95, .3, .22, px, 1.75, 1.3, WHITE); }
+
+// ===== 2층 =====
+// 웨딩: 혼수 패키지 진열
+B(2, 2.2, .12, 1.2, -6.4, 0, -7.5, '#fce4ec', { s: 1 }); fridgeI(2, -7.1, -7.5, 0, '#efe6d8'); washerI(2, -6.2, -7.5, 0, .12); washerI(2, -6.2, -7.5, 0, .97, '#8a9099');
+panel('혼수 패키지', 2, .35, -6.4, .3, -6.88, 0, 2, '#d81b60');
+gondola(2, -13.75, -1.2, 1.4, true, ['#f8bbd0', '#ffffff', '#f48fb1', '#fce4ec'], [1], 1.4, .4);
+// 인테리어: 식탁·책장·공기청정기
+B(2, 1.5, .75, .85, -7, 0, 5.6, WOOD, { s: 1 });
+for (const [dx, dz] of [[-.45, -.65], [.45, -.65], [-.45, .65], [.45, .65]]) { ib(2, .42, .45, .42, -7 + dx, 0, 5.6 + dz, '#efe6d8'); ib(2, .42, .45, .05, -7 + dx, .45, 5.6 + dz * 1.32, '#efe6d8'); }
+ic(2, .012, 1.4, -7, H - 1.6 - .01 + 0, 5.6, DARK); ic(2, .25, .22, -7, 2.65, 5.6, '#fff3e0');
+ib(2, .3, .2, .3, -7.3, .75, 5.5, '#ffffff'); ib(2, .2, .3, .2, -6.7, .75, 5.7, '#43a047');
+gondola(2, -13.75, 2.6, 2.4, true, BOOK, [1], 1.9, .45);
+ic(2, .17, .6, -12.4, 0, 2.3, '#f4f4f2'); ic(2, .17, .03, -12.4, .6, 2.3, '#cfd6dc'); ic(2, .18, .08, -10, .02, 5.9, '#2b2d33');
+// 주방: 소형가전 아일랜드 + 김치냉장고·와인셀러
+B(2, 2.6, .9, 1, 10.4, 0, 6.1, '#fafafa', { s: 1 }); ib(2, 2.66, .05, 1.06, 10.4, .9, 6.1, '#cfc8bd');
+[['#e60012', .14, .28], ['#f4f4f2', .16, .24], ['#1d1d24', .12, .38], ['#9aa0a6', .15, .3], ['#43a047', .1, .34], ['#f2a900', .14, .22]].forEach(([c, r, h], i) => ic(2, r, h, 9.4 + i * .4, .95, 6.1 + (i % 2 ? .22 : -.22), c));
+for (const [z, c] of [[6.05, '#efe6d8'], [7.05, '#2f3238'], [8.05, '#cfe3dc']]) fridgeI(2, HX - .42, z, -PI / 2, c);
+solid(2, HX - .85, 5.5, HX, 8.5);
+// 생활가전: 매대 + 로봇청소기 + 선풍기
+gondola(2, 9.5, -2.9, 4, false, ['#ffffff', '#f4f4f2', '#e60012', '#8e24aa', '#1d1d24', '#4a90d9']);
+B(2, 1.6, .25, 1.2, 5.4, 0, -5.2, '#e9e6e1', { s: 1 }); for (let i = 0; i < 4; i++) ic(2, .17, .09, 5 + (i % 2) * .8, .25, -5.5 + Math.floor(i / 2) * .6, i % 2 ? '#1d1d24' : '#f4f4f2');
+for (let i = 0; i < 3; i++) { ic(2, .16, .04, 4.2 + i * .6, 0, -8.4, '#cfd6dc'); ic(2, .025, 1.1, 4.2 + i * .6, 0, -8.4, '#cfd6dc'); ic(2, .26, .06, 4.2 + i * .6, 1.2, -8.36, '#e8eaed'); }
+gondola(2, 13.75, -.75, 1.6, true, BOXC, [-1], 1.6, .45);
+// 2층 가운데: 안마의자 진열
+B(2, 5.2, .12, 1.6, 0, 0, -6.4, '#e9e6e1', { s: 1 });
+for (const [x, c] of [[-1.7, '#3a3c42'], [0, '#e8dfd3'], [1.7, '#8d6e63']]) { ib(2, .8, .55, 1.2, x, .12, -6.4, c); ib(2, .8, 1, .3, x, .55, -6.95, c); ib(2, .16, .35, 1.1, x - .42, .55, -6.4, c); ib(2, .16, .35, 1.1, x + .42, .55, -6.4, c); }
+panel('안마의자', 1.6, .3, 0, .06, -5.59, PI, 2, '#1d1d24');
+
+// 빈 벽·통로 채우기
+gondola(1, 1.5, 8.65, 9, false, BOXC, [-1], 2, .5);
+gondola(1, 0, -1.6, 2.6, false, BOXC);
+gondola(1, -6.8, -8.65, 4, false, ACC, [1], 2, .5);
+gondola(1, 6, -8.65, 2.6, false, APL, [1], 2, .5);
+gondola(2, -2.5, 3, 3, false, BOXC); gondola(2, 2.5, 3, 3, false, ['#ffffff', '#f4f4f2', '#e60012', '#8e24aa', '#1d1d24', '#4a90d9']);
+gondola(2, 1.5, 8.65, 9, false, BOXC, [-1], 2, .5);
+gondola(2, -2.6, -8.65, 2.4, false, BOXC, [1], 2, .5);
+
+// 묶어서 그리기
+{ const m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), p = new T.Vector3(), s = new T.Vector3();
+  const flush = (lists, geo) => { for (const c in lists) { const L = lists[c], im = new T.InstancedMesh(geo, M(c), L.length);
+    L.forEach(([w, h, d, x, y, z, ry], i) => { q.setFromEuler(e.set(0, ry, 0)); im.setMatrixAt(i, m4.compose(p.set(x, y, z), q, s.set(w, h, d))); });
+    im.instanceMatrix.needsUpdate = true; scene.add(im); } };
+  flush(IB, boxG); flush(IC, cylG); }
+
 /* ---------- 쿠폰 ---------- */
 const COUPONS = [
   { id: 'phone', f: 1, x: -9.9, z: -7.6, name: '핸드폰' },
