@@ -428,7 +428,7 @@ COUPONS.forEach(c => {
 });
 
 /* ---------- 손님 캐릭터 ---------- */
-const P = { x: 0, z: -4.4, y: 0, f: 1, yaw: 0, ph: 0, speed: 0 };
+const P = { x: 10.2, z: -0.9, y: 0, f: 1, yaw: PI, ph: 0, speed: 0 };
 const me = new T.Group(); scene.add(me);
 const legL = new T.Group(), legR = new T.Group();
 [legL, legR].forEach((l, i) => { const m = new T.Mesh(new T.CapsuleGeometry(.09, .45, 4, 10), M('#3b5b8c')); m.position.y = -.3; l.add(m); const s = new T.Mesh(boxG, M('#f5f5f5')); s.scale.set(.14, .09, .24); s.position.set(0, -.6, .04); l.add(s); l.position.set(i ? -.12 : .12, .68, 0); me.add(l); });
@@ -443,7 +443,7 @@ const shadow = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ m
 
 /* ---------- 입력 ---------- */
 const key = {}, inp = { x: 0, y: 0 };
-let cy = PI, cp = .32, dragT = 9, playing = false;
+let cy = 0, cp = .32, dragT = 9, playing = false;
 addEventListener('keydown', e => { key[e.code] = 1; if (playing && e.code.startsWith('Arrow')) e.preventDefault(); });
 addEventListener('keyup', e => { key[e.code] = 0; });
 const joy = $('joy'), knob = joy.firstElementChild;
