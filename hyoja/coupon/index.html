@@ -78,6 +78,16 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
   </div>
 </div>
 
+<div class="ov" id="exitPop" hidden>
+  <div class="card">
+    <div style="font-size:52px;line-height:1">🚚</div>
+    <h1 style="font-size:26px;margin-top:12px">문밖을 나가면<br><em>배송미션</em>이 시작됩니다</h1>
+    <p>점장님 배송 시티로 이동해요. 지금까지 모은 쿠폰은 그대로 저장돼요.</p>
+    <button class="btn" id="exitGo">시작</button>
+    <button class="btn sub" id="exitBack">돌아간다</button>
+  </div>
+</div>
+
 <div class="ov" id="done" hidden>
   <div class="card">
     <span class="tag">쿠폰 5장 모두 모았어요!</span>
@@ -517,6 +527,8 @@ function step(dt) {
     else if (P.x >= RX1) { P.f = 2; toast('2층', '주방가전 · 생활가전 · 웨딩 상담 · 인테리어'); }
   }
   if (P.f !== 1.5) collide(P.f);
+  // 정문 밖으로 나가려 하면 배송 미션 안내
+  if (P.f === 1 && Math.abs(P.x) < 2.3 && P.z < -HZ + .75) openExit();
   const ty = P.f === 1 ? 0 : P.f === 2 ? H : clamp((P.x - RX0) / (RX1 - RX0), 0, 1) * H;
   P.y += (ty - P.y) * Math.min(1, dt * 18);
   // 쿠폰
@@ -566,6 +578,17 @@ function finish() {
 }
 function showCoupon() { $('couponImg').src = couponImage(); $('done').hidden = false; playing = false; jp = null; jv = { x: 0, y: 0 }; joy.hidden = true; }
 $('saveBtn').onclick = () => { const a = document.createElement('a'); a.href = $('couponImg').src; a.download = '하이마트효자점_5만원_할인쿠폰.png'; document.body.append(a); a.click(); a.remove(); };
+function openExit() { playing = false; for (const k in key) key[k] = 0; jp = null; jv = { x: 0, y: 0 }; joy.hidden = true; look.clear(); $('exitPop').hidden = false; }
+$('exitBack').onclick = () => { $('exitPop').hidden = true; P.z = -HZ + 1.8; P.yaw = 0; cy = PI; P.speed = 0; playing = true; };
+$('exitGo').onclick = () => { store(); location.href = '/game/'; };
+// 정문 위 배송 미션 아이콘
+const exitIcon = new T.Sprite(new T.SpriteMaterial({ map: canvasTex(320, 320, (g, w, h) => {
+  g.fillStyle = '#ffc21a'; g.beginPath(); g.arc(w / 2, 140, 120, 0, 7); g.fill(); g.lineWidth = 12; g.strokeStyle = '#fff'; g.stroke();
+  g.font = `120px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🚚', w / 2, 140);
+  rr(g, 30, 250, w - 60, 62, 31); g.fillStyle = '#1d1d24'; g.fill(); g.fillStyle = '#fff'; g.font = `900 38px ${FONT}`; g.fillText('배송 미션', w / 2, 283);
+}) }));
+exitIcon.scale.set(1.3, 1.3, 1); exitIcon.position.set(0, 2.4, -HZ + .5); scene.add(exitIcon);
+const doorRing = new T.Mesh(new T.RingGeometry(.9, 1.1, 40), ringM); doorRing.rotation.x = -PI / 2; doorRing.position.set(0, .02, -HZ + .9); scene.add(doorRing);
 $('closeBtn').onclick = () => { $('done').hidden = true; if (!$('hud').hidden) playing = true; else $('title').hidden = false; };
 $('myBtn').onclick = () => { $('title').hidden = true; showCoupon(); };
 
@@ -590,6 +613,7 @@ function frame(now) {
   legL.rotation.x = sw * .7; legR.rotation.x = -sw * .7; armL.rotation.x = -sw * .6; armR.rotation.x = sw * .6; body.position.y = 1.05 + Math.abs(sw) * .03;
   shadow.position.set(P.x, P.y + .015, P.z); shadow.scale.setScalar(.9);
   // 카메라
+  { const t = now / 1000, d = Math.hypot(P.x, P.z + HZ); exitIcon.position.y = 2.4 + Math.sin(t * 3) * .1; exitIcon.material.opacity = P.f === 1 ? clamp((9 - d) / 4, .35, 1) : 0; doorRing.scale.setScalar(1 + Math.sin(t * 4) * .06); }
   SIGNS.forEach(s => { s.material.opacity = clamp((s.position.distanceTo(cam.position) - 2.2) / 2.2, 0, 1); });
   const dist = cam.aspect < .8 ? 5.6 : 5, ty = P.y + 1.35;
   let cx = P.x + Math.sin(cy) * Math.cos(cp) * dist, cz = P.z + Math.cos(cy) * Math.cos(cp) * dist, cyy = ty + Math.sin(cp) * dist;
