@@ -305,7 +305,7 @@ function buildStore(scene, plain, cx, cz) {
   // 진열 제품
   plain.box(1.5, 2.6, 1.1, cx + 7, 1.7, f + 1, '#c9d1d6'); plain.box(.05, 2.5, 1.12, cx + 7, 1.7, f + 1.01, '#7d8890'); plain.box(1.2, 1.3, 1.1, cx + 9.4, 1, f + 1, '#fff'); plain.add(G.cyl, mat4(cx + 9.4, 1, f + 1.56, PI / 2, 0, 0, .42, .06, .42), '#3a4a55');
   solid(cx + 8.2, f + 1, 4, 1.2, 3, false);
-  const tex = canvasTex(2048, 200, (g, w, h) => { g.fillStyle = '#d81f2a'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '165px "Black Han Sans",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('하이마트 전주롯데마트점', w / 2, h / 2 + 8, w - 60); });
+  const tex = canvasTex(2048, 200, (g, w, h) => { g.fillStyle = '#d81f2a'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '165px "Black Han Sans",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('하이마트 효자점', w / 2, h / 2 + 8, w - 60); });
   const s = new T.Mesh(new T.PlaneGeometry(30, 2.93), new T.MeshBasicMaterial({ map: tex })); s.position.set(cx, 9, f + .36); scene.add(s);
   for (let k = 0; k < 13; k++) { const a = k / 12; plain.ball(.42, cx - 14 + a * 28, 7.4 - Math.sin(a * PI) * 1.1, f + .8, ['#ff5a4e', '#ffd166', '#19a7a0', '#fff'][k % 4], 1, 1.15, 1); }
 }
