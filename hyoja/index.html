@@ -804,6 +804,25 @@
     text-align: center;
     white-space: nowrap;
   }
+  .coupon-fab {
+    position: fixed; right: 14px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 61;
+    width: 78px; height: 78px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffe27a, #ffc21a 60%, #f0a800);
+    box-shadow: 0 6px 0 #c58a00, 0 12px 26px rgba(0,0,0,.28);
+    display: grid; place-items: center; text-align: center; color: #5a2d00; text-decoration: none;
+    animation: fab-bob 2.4s ease-in-out infinite;
+  }
+  .coupon-fab svg { width: 34px; height: 24px; display: block; margin: 4px auto 1px; }
+  .coupon-fab b { display: block; font-size: 11.5px; font-weight: 900; line-height: 1.15; letter-spacing: -.3px; }
+  .coupon-fab i {
+    position: absolute; top: -6px; right: -8px; font-style: normal;
+    background: var(--red); color: #fff; font-size: 11px; font-weight: 900;
+    padding: 3px 7px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.25); white-space: nowrap;
+  }
+  .coupon-fab:active { transform: translateY(3px); box-shadow: 0 3px 0 #c58a00, 0 8px 18px rgba(0,0,0,.25); }
+  @keyframes fab-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @media (prefers-reduced-motion: reduce) { .coupon-fab { animation: none; } }
+  @media (min-width: 860px) { .coupon-fab { right: 24px; bottom: 24px; width: 92px; height: 92px; } .coupon-fab b { font-size: 13px; } }
 </style>
 </head>
 <body>
@@ -1100,6 +1119,14 @@
     <div style="margin-top:8px;">행사 혜택 및 사은품 조건은 재고 및 결제 수단에 따라 달라질 수 있습니다. 행사 내용과 일정은 브랜드 사정에 따라 바뀔 수 있습니다.</div>
   </div>
 </footer>
+
+<a href="coupon/" class="coupon-fab" aria-label="매장 쿠폰 찾기 게임 하고 5만원 할인쿠폰 받기">
+  <i>5만원</i>
+  <span>
+    <svg viewBox="0 0 34 24" aria-hidden="true"><path d="M3 3h28a2 2 0 0 1 2 2v4a3 3 0 0 0 0 6v4a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-4a3 3 0 0 0 0-6V5a2 2 0 0 1 2-2z" fill="#e60012"/><path d="M12 5v14" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2"/><text x="22.5" y="15.6" font-size="9" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">%</text></svg>
+    <b>쿠폰<br>게임</b>
+  </span>
+</a>
 
 <div class="float-bar" style="grid-template-columns:1.3fr 1fr;">
   <a href="#book" class="float-btn" style="background:var(--red); color:#fff;">비대면 견적</a>
