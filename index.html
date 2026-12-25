@@ -54,6 +54,7 @@ a{color:inherit;text-decoration:none}
 /* 채널 대표색 아이콘 칸 (모양은 일반 아이콘, 색만 채널 색) */
 .tile .ico.c-naver{background:#03c75a;color:#fff}
 .tile .ico.c-dark{background:#111;color:#fff}
+.tile .ico.c-gold{background:#ffc21a;color:#5a2d00}
 .tile .ico.c-insta{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);color:#fff}
 .tile .t small{display:block;font-size:15px;font-weight:700;color:var(--ink-3);line-height:1.2}
 .tile.hot .t small{color:rgba(255,255,255,.85)}
@@ -98,9 +99,9 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
    - featured: 맨 위 빨간 큰 카드 (대표 행사 1개)
    - LINKS: 아이콘 바로가기 목록 (위에서부터 순서대로)
      아이콘 칸으로 나옵니다 (휴대폰 2칸 · PC 3칸). top=작은 윗줄, title=큰 이름, sub=설명.
-     icon 종류: phone · blog · chat · place · camera · game · calendar · tag · bell · gift · tv · map · call · link
+     icon 종류: phone · blog · chat · place · camera · game · coupon · calendar · tag · bell · gift · tv · map · call · link
      hot: true 면 칸 전체가 빨간색 (강조는 1개만)
-     color: "naver"(네이버 초록) · "insta"(인스타그램 색) · "dark"(검정) 이면 아이콘 칸이 그 색으로 나옵니다.
+     color: "naver"(네이버 초록) · "insta"(인스타그램 색) · "dark"(검정) · "gold"(쿠폰 금색) 이면 아이콘 칸이 그 색으로 나옵니다.
      url 이 비어 있는("") 항목은 화면에 나오지 않습니다.
    ================================================================ */
 var STORE = {
@@ -119,7 +120,8 @@ var LINKS = [
   { icon:"chat",  hot:false, color:"naver", top:"네이버",     title:"톡톡",      sub:"1:1 상담",         url:"https://talk.naver.com/profile/w99tjf5" },
   { icon:"camera", hot:false, color:"insta", top:"인스타그램", title:"매장 소식", sub:"@himart_bibimbab", url:"https://www.instagram.com/himart_bibimbab/" },
   { icon:"place", hot:false, color:"naver", top:"네이버",     title:"플레이스",  sub:"매장 정보 · 리뷰", url:"https://m.place.naver.com/place/1500064810/home" },
-  { icon:"game",  hot:false, color:"dark",  top:"무료 3D 게임", title:"점장님 배송 시티", sub:"설치 없이 바로 플레이", url:"/game/" }
+  { icon:"game",  hot:false, color:"dark",  top:"무료 3D 게임", title:"점장님 배송 시티", sub:"설치 없이 바로 플레이", url:"/game/" },
+  { icon:"coupon", hot:false, color:"gold", top:"무료 3D 게임", title:"매장 쿠폰 찾기", sub:"효자점 · 5만원 할인쿠폰", url:"/hyoja/coupon/" }
 ];
 
 /* ---------------- 아래는 수정하지 않아도 됩니다 ---------------- */
@@ -138,6 +140,7 @@ var ICONS = {
   fridge:'<rect x="5.5" y="2.5" width="13" height="19"/><path d="M5.5 10h13M9 6v2M9 13v3"/>',
   map:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>',
   call:'<path d="M5 3.5h4l1.5 4.5-2.5 1.5a11 11 0 006 6l1.5-2.5 4.5 1.5v4a2 2 0 01-2 2A16.5 16.5 0 013 5.5a2 2 0 012-2z"/>',
+  coupon:'<path d="M3 6.5h18v3.2a2.3 2.3 0 000 4.6v3.2H3v-3.2a2.3 2.3 0 000-4.6z"/><path d="M9.5 7v10" stroke-dasharray="1.6 1.8"/><path d="M13.5 14.5l4-5M14 10h.01M17 14h.01"/>',
   link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>'
 };
 function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[k]||ICONS.link)+'</svg>';}
