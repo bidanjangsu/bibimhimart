@@ -25,6 +25,9 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 #map{display:block;width:154px;height:99px;border-radius:8px}
 #cp{position:absolute;right:12px;top:max(10px,env(safe-area-inset-top));background:var(--panel);border-radius:14px;padding:9px 11px;box-shadow:0 4px 14px #0002;text-align:right}
 #cp .n{font-size:20px;font-weight:900}#cp .n b{color:var(--red)}
+#homeBtn{position:absolute;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 70px);pointer-events:auto;background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:800;box-shadow:0 4px 14px #0002;display:flex;align-items:center;gap:5px;text-decoration:none}
+#homeBtn b{color:var(--red);font-size:15px;line-height:1}
+.btn.link{display:block;text-align:center;text-decoration:none;background:none;color:#666;font-size:15px;font-weight:700;padding:10px;margin-top:4px}
 #slots{display:flex;gap:4px;margin-top:5px;justify-content:flex-end}
 #slots i{width:18px;height:12px;border-radius:3px;background:#0001;border:1.5px dashed #0003}
 #slots i.on{background:var(--gold);border:1.5px solid #c58a00}
@@ -56,6 +59,7 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 <div id="hud" hidden>
   <div id="mapbox"><div class="row"><span id="floor">1F</span><span id="zone">입구</span></div><canvas id="map" width="308" height="198"></canvas></div>
   <div id="cp"><div class="n">쿠폰 <b id="cnt">0</b>/5</div><div id="slots"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <a id="homeBtn" class="go-home" href="/"><b>←</b> 효자점 홈</a>
   <div id="toast"></div>
   <div id="hint">빛나는 쿠폰을 찾아 가까이 가 보세요</div>
 </div>
@@ -74,6 +78,7 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
     </ul>
     <button class="btn" id="startBtn">입장하기</button>
     <button class="btn sub" id="myBtn" hidden>내 쿠폰 다시 보기</button>
+    <a class="btn link go-home" href="/">← 효자점 홈페이지로 돌아가기</a>
     <p class="fine">할인쿠폰은 발급일로부터 14일간, 대형가전 2품목 이상 구매 시 1인 1회 사용할 수 있습니다.</p>
   </div>
 </div>
@@ -96,6 +101,7 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
     <p class="fine">이미지를 길게 누르거나 아래 버튼으로 저장하세요.</p>
     <button class="btn" id="saveBtn">쿠폰 이미지 저장</button>
     <button class="btn sub" id="closeBtn">매장 계속 둘러보기</button>
+    <a class="btn link go-home" href="/">← 효자점 홈페이지로 돌아가기</a>
     <p class="fine">발급일로부터 14일간 · 대형가전 2품목 이상 구매 시 · 1인 1회 사용<br>매장 직원에게 이 쿠폰을 보여 주세요.</p>
   </div>
 </div>
@@ -581,6 +587,7 @@ $('saveBtn').onclick = () => { const a = document.createElement('a'); a.href = $
 function openExit() { playing = false; for (const k in key) key[k] = 0; jp = null; jv = { x: 0, y: 0 }; joy.hidden = true; look.clear(); $('exitPop').hidden = false; }
 $('exitBack').onclick = () => { $('exitPop').hidden = true; P.z = -HZ + 1.8; P.yaw = 0; cy = PI; P.speed = 0; playing = true; };
 $('exitGo').onclick = () => { store(); location.href = '/game/'; };
+document.querySelectorAll('.go-home').forEach(a => a.addEventListener('click', () => { try { store(); } catch (e) {} }));
 // 정문 위 배송 미션 아이콘
 const exitIcon = new T.Sprite(new T.SpriteMaterial({ map: canvasTex(320, 320, (g, w, h) => {
   g.fillStyle = '#ffc21a'; g.beginPath(); g.arc(w / 2, 140, 120, 0, 7); g.fill(); g.lineWidth = 12; g.strokeStyle = '#fff'; g.stroke();
