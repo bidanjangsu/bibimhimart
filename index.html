@@ -271,6 +271,11 @@
     align-items: center;
     gap: 10px;
   }
+  .hero-media { max-width: 420px; width: 100%; margin: 0 auto; }
+  .db-game.hero-game { margin-top: 14px; background: #fff; color: var(--ink); box-shadow: 0 12px 28px rgba(0,0,0,.22); }
+  .db-game.hero-game b { color: var(--red); }
+  .db-game.hero-game em { color: var(--red); }
+  .db-game.hero-game i { color: var(--red); }
   .hero-poster-badge span:last-child {
     color: #fde047;
   }
@@ -964,6 +969,7 @@
         <mark>새해 가전 상담은 효자점에서 한 번에</mark>
       </p>
     </div>
+    <div class="hero-media">
     <div class="hero-poster-wrap">
       <video src="/hyoja/img/hero-ad.mp4" poster="/hyoja/img/hero-ad.jpg" width="960" height="540" autoplay muted loop playsinline preload="auto" aria-label="새해 하이마트 행사 영상: 삼성전자 세일 페스타, LG전자 라이프 쇼핑대축제"></video>
       <button type="button" class="hero-play" id="heroPlay" hidden aria-label="영상 재생"><span>▶</span></button>
@@ -971,6 +977,8 @@
         <span>효자점 · 전주 백제대로</span>
         <span>사전 상담 중</span>
       </div>
+    </div>
+    <a class="db-game hero-game" href="/hyoja/race/"><img src="/hyoja/race/title.jpg" width="84" height="70" alt=""><span><b>새해 양떼 레이스</b>1등으로 골인하면 도어버스터 <em>2만원 할인권</em></span><i aria-hidden="true">›</i></a>
     </div>
   </div>
 </section>
