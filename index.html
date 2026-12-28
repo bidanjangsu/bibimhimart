@@ -914,6 +914,11 @@
   .db-card code { font-family:inherit; font-size:10.5px; color:var(--muted); word-break:break-all; }
   .db-price { margin-top:4px; color:var(--red); font-weight:900; font-size:13.5px; }
   .db-note { margin:4px 0 0; font-size:12.5px; color:#fde68a; line-height:1.5; }
+  .db-game { display:flex; align-items:center; gap:12px; margin-top:14px; background:linear-gradient(100deg,#e60012,#ff4b3a); color:#fff; border-radius:16px; padding:10px 14px 10px 10px; text-decoration:none; font-size:14px; font-weight:700; line-height:1.4; box-shadow:0 6px 18px #e6001240; }
+  .db-game img { flex:none; width:84px; height:70px; object-fit:cover; object-position:center 60%; border-radius:11px; }
+  .db-game b { display:block; font-size:17px; font-weight:900; }
+  .db-game em { font-style:normal; color:#ffe066; font-weight:900; white-space:nowrap; }
+  .db-game i { margin-left:auto; font-style:normal; font-size:30px; line-height:1; opacity:.9; }
   @media (min-width:760px) { .db-box { padding:22px 24px; } .db-list ul { grid-template-columns:repeat(3,1fr); gap:10px; } }
   /* 관심 품목 아이콘 */
   .step-title small { font-weight:700; color:var(--muted); font-size:12px; }
@@ -1055,6 +1060,7 @@
           </ul>
           <p class="db-note">※ 가격은 참고용이며 실제 행사가는 달라질 수 있습니다. 행사 가격은 1월 1일 공개되며, 준비 수량이 소진되면 종료될 수 있어요.</p>
         </div>
+        <a class="db-game" href="/hyoja/race/"><img src="/hyoja/race/title.jpg" width="84" height="70" alt="" loading="lazy"><span><b>새해 양떼 레이스</b>1등으로 골인하면 도어버스터 <em>2만원 할인권</em></span><i aria-hidden="true">›</i></a>
       </div>
     </div>
 
