@@ -484,7 +484,7 @@ const PADS = [[-3, 24], [3, 24], [0, 108], [-4, 190], [4, 190], [-2.5, 320], [2.
   const sg = lumpy(31, 60, .3, .55, .06, 36); sg.deleteAttribute('color');
   for (const o of OBST) { const m = new T.Mesh(sg, M.snowball); m.scale.setScalar(o.r); m.position.set(o.x, o.r * .9, o.z); m.castShadow = m.receiveShadow = true; scene.add(m); o.mesh = m; }
 }
-for (const p of PADS) { const m = new T.Mesh(new T.PlaneGeometry(1.7, 3.2).rotateX(-PI / 2), M.pad); m.position.set(p.x, .03, p.z); scene.add(m); p.mesh = m; }
+for (const p of PADS) { const m = new T.Mesh(new T.PlaneGeometry(1.7, 3.2).rotateX(-PI / 2).rotateY(PI), M.pad); m.position.set(p.x, .03, p.z); scene.add(m); p.mesh = m; }
 // 선물상자 허들 (인스턴스: 빨강/흰색 상자 + 금색 리본)
 const BOX = [];
 const ribbonGeo = merge([
