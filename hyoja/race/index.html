@@ -664,7 +664,7 @@ function step(dt) {
     let wantJump = false, steer = 0, vmax;
     if (s.isP && !s.fin && state === 'race') {
       if (auto !== null) { wantJump = aiControl(s, t, dt); steer = clamp((s.tx - s.x) * 1.5, -1, 1); }
-      else { steer = clamp(inp.r - inp.l + inp.drag, -1, 1); if (inp.jq > 0) wantJump = true; }
+      else { steer = clamp(inp.l - inp.r - inp.drag, -1, 1); if (inp.jq > 0) wantJump = true; }   // 카메라가 +z를 보므로 화면 왼쪽 = +x
       vmax = PMAX;
     } else if (!s.isP && !s.fin) {
       wantJump = aiControl(s, t, dt); steer = clamp((s.tx - s.x) * 1.2, -1, 1) * .62;
@@ -876,7 +876,7 @@ $('startBtn').disabled = false; $('startBtn').textContent = '레이스 시작';
 if (DEV) window.__race = {
   start, get state() { return state; }, get place() { return place; }, get P() { return P; }, SH,
   setAuto(v) { auto = v; }, sim(sec) { let n = Math.round(sec * 60); while (n-- > 0) step(1 / 60); },
-  setDPR(v) { DPR = v; R.setPixelRatio(v); resize(); }, info: () => ({ ...R.info.render }), scene,
+  setDPR(v) { DPR = v; R.setPixelRatio(v); resize(); }, screenX: () => { const v = new T.Vector3(P.x, .8, P.z).project(cam); return (v.x + 1) / 2 * innerWidth; }, info: () => ({ ...R.info.render }), scene,
 };
 </script>
 </body>
